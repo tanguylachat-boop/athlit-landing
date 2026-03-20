@@ -8,6 +8,7 @@ export default function FinalCTA() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,21 +20,37 @@ export default function FinalCTA() {
     <section
       id="cta"
       ref={ref}
-      className="relative py-24 md:py-40 overflow-hidden"
+      className="relative py-32 md:py-44 overflow-hidden"
     >
-      {/* Ambient glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-volt/[0.04] rounded-full blur-[200px] pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-teal/[0.03] rounded-full blur-[150px] pointer-events-none" />
+      {/* Pulsing ambient glow */}
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse, rgba(205,255,0,0.05) 0%, transparent 70%)",
+          filter: "blur(60px)",
+        }}
+        animate={{ scale: [1, 1.1, 1], opacity: [0.6, 1, 0.6] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute top-1/3 right-1/4 w-[300px] h-[300px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(0,255,178,0.04) 0%, transparent 70%)",
+          filter: "blur(60px)",
+        }}
+        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+      />
 
       {/* Grid pattern */}
-      <div className="absolute inset-0 grid-pattern opacity-30" />
+      <div className="absolute inset-0 grid-pattern opacity-20" />
 
       <div className="relative max-w-[600px] mx-auto px-6 md:px-12 text-center">
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="text-[11px] font-mono text-volt/60 uppercase tracking-[0.2em] mb-6"
+          className="text-[11px] font-mono text-volt/50 uppercase tracking-[0.25em] mb-6"
         >
           Pret a commencer
         </motion.p>
@@ -42,7 +59,7 @@ export default function FinalCTA() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-bold text-4xl md:text-6xl tracking-tight mb-5"
+          className="font-display font-bold text-4xl md:text-6xl tracking-tight mb-6"
         >
           Pret a rencontrer
           <br />
@@ -53,7 +70,7 @@ export default function FinalCTA() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-muted/60 mb-12 font-body max-w-md mx-auto"
+          className="text-muted/50 mb-14 font-body max-w-md mx-auto"
         >
           Laisse ton email et sois parmi les premiers a acceder a Athlit.
           Places limitees.
@@ -73,21 +90,34 @@ export default function FinalCTA() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
               >
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ton@email.com"
-                  required
-                  className="flex-1 px-6 py-4 rounded-full bg-surface border border-white/[0.06] text-foreground font-body text-sm placeholder:text-muted/30 focus:outline-none focus:border-volt/30 focus:ring-1 focus:ring-volt/20 transition-all duration-300"
-                />
-                <button
+                <div className="relative flex-1">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onFocus={() => setFocused(true)}
+                    onBlur={() => setFocused(false)}
+                    placeholder="ton@email.com"
+                    required
+                    className="w-full px-6 py-4 rounded-full bg-surface border text-foreground font-body text-sm placeholder:text-muted/25 focus:outline-none transition-all duration-500"
+                    style={{
+                      borderColor: focused ? "rgba(205,255,0,0.3)" : "rgba(255,255,255,0.06)",
+                      boxShadow: focused ? "0 0 30px rgba(205,255,0,0.1), 0 0 0 1px rgba(205,255,0,0.15)" : "none",
+                    }}
+                  />
+                </div>
+                <motion.button
                   type="submit"
-                  className="group relative px-8 py-4 bg-volt text-background font-semibold rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(205,255,0,0.35)] overflow-hidden font-body text-sm whitespace-nowrap"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="group relative px-8 py-4 bg-volt text-background font-semibold rounded-full overflow-hidden font-body text-sm whitespace-nowrap"
+                  style={{
+                    boxShadow: "0 0 20px rgba(205,255,0,0.2)",
+                  }}
                 >
                   <span className="relative z-10">Rejoindre la Beta</span>
                   <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
-                </button>
+                </motion.button>
               </motion.form>
             ) : (
               <motion.div
@@ -95,10 +125,13 @@ export default function FinalCTA() {
                 initial={{ opacity: 0, scale: 0.9, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex flex-col items-center gap-4"
+                className="inline-flex flex-col items-center gap-5"
               >
-                {/* Success checkmark */}
-                <div className="w-16 h-16 rounded-full bg-volt/[0.1] border border-volt/20 flex items-center justify-center">
+                <motion.div
+                  className="w-16 h-16 rounded-full bg-volt/[0.1] border border-volt/20 flex items-center justify-center"
+                  animate={{ boxShadow: ["0 0 0px rgba(205,255,0,0)", "0 0 30px rgba(205,255,0,0.2)", "0 0 0px rgba(205,255,0,0)"] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                >
                   <motion.svg
                     width="28"
                     height="28"
@@ -124,15 +157,15 @@ export default function FinalCTA() {
                       transition={{ duration: 0.4, delay: 0.4 }}
                     />
                   </motion.svg>
-                </div>
+                </motion.div>
 
                 <div>
                   <p className="font-display font-bold text-xl text-foreground mb-1">
                     Bienvenue dans la Beta
                   </p>
-                  <p className="text-sm text-muted/60 font-body">
+                  <p className="text-sm text-muted/50 font-body">
                     On te contacte tres vite a{" "}
-                    <span className="text-volt/80">{email}</span>
+                    <span className="text-volt/70">{email}</span>
                   </p>
                 </div>
               </motion.div>

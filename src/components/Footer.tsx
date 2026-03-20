@@ -55,27 +55,27 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="relative border-t border-white/[0.04]">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-16">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-10">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-20">
+        <div className="flex flex-col md:flex-row items-start justify-between gap-12">
           {/* Logo + tagline */}
           <div className="flex-shrink-0">
             <a
               href="#"
-              className="font-display font-bold text-lg tracking-tight text-foreground"
+              className="font-display font-bold text-xl tracking-tight text-foreground"
             >
               ATHLIT<span className="text-volt">.</span>
             </a>
-            <p className="text-xs text-muted/40 mt-2 font-body">
+            <p className="text-xs text-muted/30 mt-3 font-body max-w-[200px] leading-relaxed">
               Ton corps. Pilote par l&apos;IA.
             </p>
             {/* Social */}
-            <div className="flex items-center gap-4 mt-6">
+            <div className="flex items-center gap-3 mt-8">
               {socials.map(({ Icon, href, label }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-muted/40 hover:text-volt hover:border-volt/20 transition-all duration-300"
+                  className="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-muted/30 hover:text-volt hover:border-volt/20 transition-all duration-300"
                 >
                   <Icon />
                 </a>
@@ -84,18 +84,18 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="flex flex-wrap gap-16">
+          <div className="flex flex-wrap gap-20">
             {/* Produit */}
             <div>
-              <p className="text-xs font-mono text-muted/50 uppercase tracking-[0.15em] mb-4">
+              <p className="text-[10px] font-mono text-muted/40 uppercase tracking-[0.2em] mb-5">
                 Produit
               </p>
-              <nav className="flex flex-col gap-3">
+              <nav className="flex flex-col gap-3.5">
                 {productLinks.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
-                    className="text-sm text-muted/50 hover:text-foreground/70 transition-colors duration-300 font-body"
+                    className="text-sm text-muted/40 hover:text-foreground/60 transition-colors duration-300 font-body"
                   >
                     {link.label}
                   </a>
@@ -105,15 +105,15 @@ export default function Footer() {
 
             {/* Salles de sport */}
             <div>
-              <p className="text-xs font-mono text-muted/50 uppercase tracking-[0.15em] mb-4">
+              <p className="text-[10px] font-mono text-muted/40 uppercase tracking-[0.2em] mb-5">
                 Salles de sport
               </p>
-              <nav className="flex flex-col gap-3">
+              <nav className="flex flex-col gap-3.5">
                 {gymLinks.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
-                    className="text-sm text-muted/50 hover:text-foreground/70 transition-colors duration-300 font-body"
+                    className="text-sm text-muted/40 hover:text-foreground/60 transition-colors duration-300 font-body"
                   >
                     {link.label}
                   </a>
@@ -129,21 +129,21 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-16 pt-8 border-t border-white/[0.03] flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="mt-20 pt-8 border-t border-white/[0.03] flex flex-col sm:flex-row items-center justify-between gap-4"
         >
-          <p className="text-[11px] text-muted/30 font-body">
+          <p className="text-[11px] text-muted/20 font-body">
             &copy; 2026 Athlit &middot; Geneva, Switzerland
           </p>
           <div className="flex items-center gap-6">
             <a
               href="#"
-              className="text-[11px] text-muted/30 hover:text-muted/50 transition-colors font-body"
+              className="text-[11px] text-muted/20 hover:text-muted/40 transition-colors font-body"
             >
               Mentions legales
             </a>
             <a
               href="#"
-              className="text-[11px] text-muted/30 hover:text-muted/50 transition-colors font-body"
+              className="text-[11px] text-muted/20 hover:text-muted/40 transition-colors font-body"
             >
               Confidentialite
             </a>

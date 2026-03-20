@@ -44,14 +44,14 @@ export default function SocialProof() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} className="relative py-24 md:py-32 overflow-hidden">
+    <section ref={ref} className="relative py-32 overflow-hidden">
       {/* Marquee band */}
-      <div className="border-y border-white/[0.04] py-5 overflow-hidden">
+      <div className="border-y border-white/[0.04] py-6 overflow-hidden">
         <div className="flex animate-marquee">
           {brands.map((brand, i) => (
             <span
               key={i}
-              className="flex-shrink-0 mx-10 text-sm font-mono text-muted/30 uppercase tracking-[0.2em] whitespace-nowrap"
+              className="flex-shrink-0 mx-12 text-sm font-mono text-muted/20 uppercase tracking-[0.25em] whitespace-nowrap"
             >
               {brand}
             </span>
@@ -60,12 +60,12 @@ export default function SocialProof() {
       </div>
 
       {/* Testimonials */}
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 mt-20">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 mt-24">
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center text-xs font-mono text-muted/50 uppercase tracking-[0.2em] mb-12"
+          className="text-center text-xs font-mono text-muted/40 uppercase tracking-[0.25em] mb-16"
         >
           Ce que disent nos beta testeurs
         </motion.p>
@@ -74,33 +74,45 @@ export default function SocialProof() {
           {testimonials.map((t, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{
-                duration: 0.7,
-                delay: 0.15 + i * 0.12,
+                duration: 0.8,
+                delay: 0.15 + i * 0.15,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative p-6 rounded-2xl bg-surface/40 border border-white/[0.04] hover:border-volt/[0.12] transition-all duration-500 min-w-[280px]"
+              whileHover={{
+                y: -8,
+                transition: { duration: 0.3, ease: "easeOut" },
+              }}
+              className="group relative p-7 rounded-2xl bg-surface/40 border border-white/[0.04] hover:border-volt/[0.15] transition-all duration-500 min-w-[280px]"
+              style={{
+                boxShadow: "0 4px 24px rgba(0,0,0,0.2)",
+              }}
             >
+              {/* Hover glow */}
+              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ boxShadow: "0 8px 40px rgba(205,255,0,0.06), 0 0 0 1px rgba(205,255,0,0.08)" }}
+              />
+
               {/* Stat badge */}
-              <div className="absolute top-5 right-5">
-                <span className="px-2.5 py-1 text-[10px] font-mono text-volt/70 bg-volt/[0.06] rounded-full border border-volt/[0.08]">
+              <div className="absolute top-6 right-6">
+                <span className="px-3 py-1 text-[10px] font-mono text-volt/70 bg-volt/[0.06] rounded-full border border-volt/[0.08]">
                   {t.stat}
                 </span>
               </div>
 
               {/* Quote */}
-              <div className="text-volt/20 text-2xl font-display leading-none mb-3">
+              <div className="text-volt/15 text-3xl font-display leading-none mb-4">
                 &ldquo;
               </div>
-              <p className="text-sm text-foreground/60 leading-relaxed mb-8 font-body pr-16">
+              <p className="text-sm text-foreground/55 leading-relaxed mb-10 font-body pr-16">
                 {t.text}
               </p>
 
               {/* Author */}
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-surface-light border border-white/[0.05] flex items-center justify-center">
+              <div className="flex items-center gap-3 mt-auto">
+                <div className="w-10 h-10 rounded-full bg-surface-light border border-white/[0.05] flex items-center justify-center">
                   <span className="text-xs font-display font-bold text-volt/80">
                     {t.name.charAt(0)}
                   </span>
@@ -109,7 +121,7 @@ export default function SocialProof() {
                   <p className="text-sm font-medium text-foreground/80 font-body">
                     {t.name}
                   </p>
-                  <p className="text-[11px] text-muted/60 font-body">
+                  <p className="text-[11px] text-muted/50 font-body">
                     {t.role}
                   </p>
                 </div>

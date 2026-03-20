@@ -16,21 +16,21 @@ function CheckIcon({ active, delay }: { active: boolean | "partial"; delay: numb
   if (active === true) {
     return (
       <motion.svg
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
         fill="none"
         className="flex-shrink-0"
-        initial={{ opacity: 0, scale: 0.5 }}
+        initial={{ opacity: 0, scale: 0.3 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.4, delay }}
+        transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
       >
-        <circle cx="10" cy="10" r="9" stroke="#CDFF00" strokeWidth="1.5" opacity="0.3" />
+        <circle cx="11" cy="11" r="10" stroke="#CDFF00" strokeWidth="1.5" opacity="0.3" />
         <motion.path
-          d="M6 10l3 3 5-6"
+          d="M6.5 11l3 3 5.5-6.5"
           stroke="#CDFF00"
-          strokeWidth="1.5"
+          strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
@@ -45,41 +45,41 @@ function CheckIcon({ active, delay }: { active: boolean | "partial"; delay: numb
   if (active === "partial") {
     return (
       <motion.svg
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
         fill="none"
         className="flex-shrink-0"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.3, delay }}
+        transition={{ duration: 0.4, delay }}
       >
-        <circle cx="10" cy="10" r="9" stroke="#6B6B80" strokeWidth="1" opacity="0.2" />
-        <path d="M7 10h6" stroke="#6B6B80" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+        <circle cx="11" cy="11" r="10" stroke="#6B6B80" strokeWidth="1" opacity="0.15" />
+        <path d="M7.5 11h7" stroke="#6B6B80" strokeWidth="1.5" strokeLinecap="round" opacity="0.35" />
       </motion.svg>
     );
   }
 
   return (
     <motion.svg
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
+      width="22"
+      height="22"
+      viewBox="0 0 22 22"
       fill="none"
       className="flex-shrink-0"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.3, delay }}
+      transition={{ duration: 0.4, delay }}
     >
-      <circle cx="10" cy="10" r="9" stroke="#6B6B80" strokeWidth="1" opacity="0.1" />
+      <circle cx="11" cy="11" r="10" stroke="#6B6B80" strokeWidth="1" opacity="0.08" />
       <path
-        d="M7.5 7.5l5 5M12.5 7.5l-5 5"
+        d="M8 8l6 6M14 8l-6 6"
         stroke="#6B6B80"
         strokeWidth="1.2"
         strokeLinecap="round"
-        opacity="0.2"
+        opacity="0.15"
       />
     </motion.svg>
   );
@@ -90,15 +90,15 @@ export default function Comparison() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="relative py-24 md:py-32 overflow-hidden">
+    <section ref={ref} className="relative py-32 overflow-hidden">
       <div className="relative max-w-[800px] mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="text-center mb-16">
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
+            initial={{ opacity: 0, y: 10 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-[11px] font-mono text-volt/60 uppercase tracking-[0.2em] mb-4"
+            className="text-[11px] font-mono text-volt/50 uppercase tracking-[0.25em] mb-5"
           >
             Comparaison
           </motion.p>
@@ -113,29 +113,35 @@ export default function Comparison() {
             className="font-display font-bold text-4xl md:text-5xl tracking-tight"
           >
             Athlit vs{" "}
-            <span className="text-muted/40">le reste</span>
+            <span className="text-muted/30">le reste</span>
           </motion.h2>
         </div>
 
-        {/* Table wrapper — scrollable on small screens */}
+        {/* Table */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="overflow-x-auto -mx-6 px-6"
         >
-          <table className="w-full min-w-[560px] border-collapse rounded-2xl overflow-hidden" style={{ backgroundColor: "rgba(10,10,20,0.3)" }}>
+          <table
+            className="w-full min-w-[560px] border-collapse rounded-2xl overflow-hidden"
+            style={{ backgroundColor: "rgba(10,10,20,0.3)" }}
+          >
             <thead>
               <tr className="border-b border-white/[0.04]">
-                <th className="p-4 md:p-5 text-left w-[40%]" />
-                <th className="p-4 md:p-5 text-center w-[20%] border-x border-white/[0.04]" style={{ backgroundColor: "rgba(205,255,0,0.03)" }}>
+                <th className="p-5 md:p-6 text-left w-[40%]" />
+                <th
+                  className="p-5 md:p-6 text-center w-[20%] border-x border-white/[0.04]"
+                  style={{ backgroundColor: "rgba(205,255,0,0.04)" }}
+                >
                   <span className="font-display font-bold text-sm text-volt">Athlit</span>
                 </th>
-                <th className="p-4 md:p-5 text-center w-[20%]">
-                  <span className="font-body text-xs text-muted/50">Apps classiques</span>
+                <th className="p-5 md:p-6 text-center w-[20%]">
+                  <span className="font-body text-xs text-muted/40">Apps classiques</span>
                 </th>
-                <th className="p-4 md:p-5 text-center w-[20%]">
-                  <span className="font-body text-xs text-muted/50">Coach humain</span>
+                <th className="p-5 md:p-6 text-center w-[20%]">
+                  <span className="font-body text-xs text-muted/40">Coach humain</span>
                 </th>
               </tr>
             </thead>
@@ -145,24 +151,27 @@ export default function Comparison() {
                   key={row.label}
                   className={i < rows.length - 1 ? "border-b border-white/[0.03]" : ""}
                 >
-                  <td className="p-4 md:p-5">
-                    <span className="text-sm text-foreground/70 font-body whitespace-nowrap">
+                  <td className="p-5 md:p-6">
+                    <span className="text-sm text-foreground/60 font-body whitespace-nowrap">
                       {row.label}
                     </span>
                   </td>
-                  <td className="p-4 md:p-5 border-x border-white/[0.04]" style={{ backgroundColor: "rgba(205,255,0,0.015)" }}>
+                  <td
+                    className="p-5 md:p-6 border-x border-white/[0.04]"
+                    style={{ backgroundColor: "rgba(205,255,0,0.02)" }}
+                  >
                     <div className="flex justify-center">
-                      <CheckIcon active={row.athlit} delay={i * 0.08} />
+                      <CheckIcon active={row.athlit} delay={0.3 + i * 0.1} />
                     </div>
                   </td>
-                  <td className="p-4 md:p-5">
+                  <td className="p-5 md:p-6">
                     <div className="flex justify-center">
-                      <CheckIcon active={row.classic} delay={i * 0.08 + 0.05} />
+                      <CheckIcon active={row.classic} delay={0.35 + i * 0.1} />
                     </div>
                   </td>
-                  <td className="p-4 md:p-5">
+                  <td className="p-5 md:p-6">
                     <div className="flex justify-center">
-                      <CheckIcon active={row.coach} delay={i * 0.08 + 0.1} />
+                      <CheckIcon active={row.coach} delay={0.4 + i * 0.1} />
                     </div>
                   </td>
                 </tr>

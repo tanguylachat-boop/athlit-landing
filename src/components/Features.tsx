@@ -199,10 +199,12 @@ function FeatureCard({
         transform: `perspective(800px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
         transition: "transform 0.2s ease-out",
       }}
-      className="group relative p-7 rounded-2xl bg-surface/50 border border-white/[0.04] hover:border-volt/[0.15] transition-colors duration-500 min-h-[220px] flex flex-col"
+      className="group relative p-7 rounded-2xl bg-surface/50 border border-white/[0.04] hover:border-volt/[0.15] transition-all duration-500 min-h-[220px] flex flex-col"
     >
       {/* Hover glow */}
-      <div className="absolute inset-0 rounded-2xl bg-volt/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        style={{ boxShadow: "inset 0 0 30px rgba(205,255,0,0.03), 0 0 40px rgba(205,255,0,0.04)" }}
+      />
 
       {/* Tag */}
       <div className="absolute top-6 right-6">
@@ -212,14 +214,14 @@ function FeatureCard({
       </div>
 
       {/* Icon */}
-      <div className="w-12 h-12 rounded-xl bg-volt/[0.06] border border-volt/[0.08] flex items-center justify-center mb-5 group-hover:bg-volt/[0.1] transition-colors duration-500">
+      <div className="w-12 h-12 rounded-xl bg-volt/[0.06] border border-volt/[0.08] flex items-center justify-center mb-6 group-hover:bg-volt/[0.1] group-hover:border-volt/[0.15] transition-colors duration-500">
         <Icon />
       </div>
 
-      <h3 className="font-display font-bold text-lg text-foreground mb-2.5">
+      <h3 className="font-display font-bold text-lg text-foreground mb-3">
         {feature.title}
       </h3>
-      <p className="text-sm text-muted/70 leading-relaxed font-body">
+      <p className="text-sm text-muted/60 leading-relaxed font-body">
         {feature.description}
       </p>
     </motion.div>
@@ -231,7 +233,7 @@ export default function Features() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="features" ref={ref} className="relative py-24 md:py-32 overflow-hidden">
+    <section id="features" ref={ref} className="relative py-32 overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-volt/[0.02] rounded-full blur-[200px] pointer-events-none" />
 
@@ -239,10 +241,10 @@ export default function Features() {
         {/* Section header */}
         <div className="text-center mb-20">
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
+            initial={{ opacity: 0, y: 10 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-[11px] font-mono text-volt/60 uppercase tracking-[0.2em] mb-4"
+            className="text-[11px] font-mono text-volt/50 uppercase tracking-[0.25em] mb-5"
           >
             Fonctionnalites
           </motion.p>
