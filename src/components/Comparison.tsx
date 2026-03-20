@@ -90,8 +90,8 @@ export default function Comparison() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="relative py-32 overflow-hidden">
-      <div className="relative max-w-4xl mx-auto px-6">
+    <section ref={ref} className="relative py-24 md:py-32 overflow-hidden">
+      <div className="relative max-w-[800px] mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="text-center mb-16">
           <motion.p

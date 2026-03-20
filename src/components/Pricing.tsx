@@ -36,11 +36,11 @@ export default function Pricing() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="pricing" ref={ref} className="relative py-32 overflow-hidden">
+    <section id="pricing" ref={ref} className="relative py-24 md:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-volt/[0.025] rounded-full blur-[200px] pointer-events-none" />
 
-      <div className="relative max-w-[480px] mx-auto px-6">
+      <div className="relative max-w-[480px] mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="text-center mb-14">
           <motion.p

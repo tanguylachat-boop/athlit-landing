@@ -19,7 +19,7 @@ export default function FinalCTA() {
     <section
       id="cta"
       ref={ref}
-      className="relative py-32 md:py-40 overflow-hidden"
+      className="relative py-24 md:py-40 overflow-hidden"
     >
       {/* Ambient glows */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-volt/[0.04] rounded-full blur-[200px] pointer-events-none" />
@@ -28,7 +28,7 @@ export default function FinalCTA() {
       {/* Grid pattern */}
       <div className="absolute inset-0 grid-pattern opacity-30" />
 
-      <div className="relative max-w-2xl mx-auto px-6 text-center">
+      <div className="relative max-w-[600px] mx-auto px-6 md:px-12 text-center">
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}

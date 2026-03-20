@@ -69,6 +69,28 @@ function CalibrationIcon() {
   );
 }
 
+function SleepIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M20 14a8 8 0 01-12.9 6.3A8 8 0 0017.3 7.1 8 8 0 0020 14z" stroke="#CDFF00" strokeWidth="1.2" opacity="0.5" />
+      <path d="M16 6l2 0 0 2M18 4l2 0 0 2M20 2l2 0 0 2" stroke="#CDFF00" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
+      <circle cx="12" cy="14" r="3" stroke="#CDFF00" strokeWidth="1" opacity="0.3" />
+      <path d="M12 11v3l2 1" stroke="#CDFF00" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+    </svg>
+  );
+}
+
+function MarketplaceIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M6 10h16v12a2 2 0 01-2 2H8a2 2 0 01-2-2V10z" stroke="#CDFF00" strokeWidth="1.2" opacity="0.3" />
+      <path d="M6 10l2-6h12l2 6" stroke="#CDFF00" strokeWidth="1.2" opacity="0.5" />
+      <path d="M10 10v2a4 4 0 008 0v-2" stroke="#CDFF00" strokeWidth="1.2" strokeLinecap="round" opacity="0.4" />
+      <circle cx="14" cy="18" r="2" fill="#CDFF00" opacity="0.6" />
+    </svg>
+  );
+}
+
 const features = [
   {
     title: "Body Scan IA",
@@ -111,6 +133,20 @@ const features = [
       "Des la premiere session, l'IA construit ton profil complet. Pas de questionnaire. Que de la donnee reelle.",
     Icon: CalibrationIcon,
     tag: "Instantane",
+  },
+  {
+    title: "Suivi Sommeil",
+    description:
+      "Analyse ton sommeil et ta HRV. Le coach adapte ton programme selon ta recuperation reelle. Connecte a Apple Health.",
+    Icon: SleepIcon,
+    tag: "Recovery",
+  },
+  {
+    title: "Marketplace",
+    description:
+      "Vetements, accessoires et complements selectionnes par ton coach IA. Recommandations personnalisees selon tes objectifs.",
+    Icon: MarketplaceIcon,
+    tag: "Shopping",
   },
 ];
 
@@ -195,11 +231,11 @@ export default function Features() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="features" ref={ref} className="relative py-32 overflow-hidden">
+    <section id="features" ref={ref} className="relative py-24 md:py-32 overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-volt/[0.02] rounded-full blur-[200px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6">
+      <div className="relative max-w-[1200px] mx-auto px-6 md:px-12">
         {/* Section header */}
         <div className="text-center mb-20">
           <motion.p
@@ -216,13 +252,13 @@ export default function Features() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="font-display font-bold text-4xl md:text-5xl tracking-tight"
           >
-            Six modules.{" "}
+            Huit modules.{" "}
             <span className="text-volt text-glow-volt">Un seul coach.</span>
           </motion.h2>
         </div>
 
         {/* Cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {features.map((feature, i) => (
             <FeatureCard key={feature.title} feature={feature} index={i} />
           ))}

@@ -30,7 +30,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
         <a
           href="#"
           className="font-display font-bold text-xl tracking-tight text-foreground"

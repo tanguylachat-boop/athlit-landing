@@ -279,13 +279,13 @@ export default function Hero() {
       />
 
       {/* ── Content ── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-28 pb-12 flex flex-col min-h-screen">
+      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 md:px-12 pt-28 pb-12 flex flex-col min-h-screen">
         <div className="flex flex-col lg:flex-row flex-1 items-center justify-center gap-12 lg:gap-[60px]">
           {/* ── Left column ── */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={controls}
-            className="w-full lg:w-1/2 text-left space-y-8"
+            className="w-full lg:w-[60%] text-left space-y-8"
           >
             {/* Badge */}
             <motion.div
@@ -320,8 +320,8 @@ export default function Hero() {
             {/* Headline */}
             <div className="space-y-2">
               <h1
-                className="text-5xl md:text-7xl lg:text-8xl font-display font-extrabold leading-[0.9] tracking-[-0.03em]"
-                style={{ color: "#FFFFFF" }}
+                className="font-display font-extrabold leading-[0.9] tracking-[-0.03em]"
+                style={{ color: "#FFFFFF", fontSize: "clamp(40px, 6vw, 72px)" }}
               >
                 <span className="block">Ton corps.</span>
                 <span className="block mt-2">
@@ -452,7 +452,7 @@ export default function Hero() {
           </motion.div>
 
           {/* ── Right column: Phone Mockup ── */}
-          <div className="w-full lg:w-1/2 relative flex justify-center">
+          <div className="w-full lg:w-[40%] relative flex justify-center">
             <motion.div
               ref={phoneRef}
               className="relative"

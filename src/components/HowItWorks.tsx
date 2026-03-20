@@ -193,12 +193,12 @@ export default function HowItWorks() {
     <section
       id="how-it-works"
       ref={sectionRef}
-      className="relative py-32 overflow-hidden"
+      className="relative py-24 md:py-32 overflow-hidden"
     >
       {/* Background */}
       <div className="absolute right-0 top-1/4 w-[500px] h-[500px] bg-teal/[0.02] rounded-full blur-[200px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6">
+      <div className="relative max-w-[1200px] mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="text-center mb-24">
           <motion.p

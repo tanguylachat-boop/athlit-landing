@@ -44,7 +44,7 @@ export default function SocialProof() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} className="relative py-24 overflow-hidden">
+    <section ref={ref} className="relative py-24 md:py-32 overflow-hidden">
       {/* Marquee band */}
       <div className="border-y border-white/[0.04] py-5 overflow-hidden">
         <div className="flex animate-marquee">
@@ -60,7 +60,7 @@ export default function SocialProof() {
       </div>
 
       {/* Testimonials */}
-      <div className="max-w-7xl mx-auto px-6 mt-20">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 mt-20">
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
@@ -81,7 +81,7 @@ export default function SocialProof() {
                 delay: 0.15 + i * 0.12,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative p-6 rounded-2xl bg-surface/40 border border-white/[0.04] hover:border-volt/[0.12] transition-all duration-500"
+              className="group relative p-6 rounded-2xl bg-surface/40 border border-white/[0.04] hover:border-volt/[0.12] transition-all duration-500 min-w-[280px]"
             >
               {/* Stat badge */}
               <div className="absolute top-5 right-5">

@@ -2,11 +2,18 @@
 
 import { motion } from "framer-motion";
 
-const links = [
+const productLinks = [
   { label: "Fonctionnalites", href: "#features" },
-  { label: "Methode", href: "#how-it-works" },
+  { label: "Nutrition", href: "#features" },
+  { label: "Sommeil", href: "#features" },
+  { label: "Marketplace", href: "#features" },
   { label: "Tarif", href: "#pricing" },
-  { label: "Contact", href: "mailto:hello@athlit.ch" },
+];
+
+const gymLinks = [
+  { label: "Offre B2B", href: "#gym" },
+  { label: "Espace admin", href: "#gym" },
+  { label: "Contactez-nous", href: "mailto:hello@athlit.ch" },
 ];
 
 function XIcon() {
@@ -48,10 +55,10 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="relative border-t border-white/[0.04]">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-16">
+        <div className="flex flex-col md:flex-row items-start justify-between gap-10">
           {/* Logo + tagline */}
-          <div>
+          <div className="flex-shrink-0">
             <a
               href="#"
               className="font-display font-bold text-lg tracking-tight text-foreground"
@@ -61,33 +68,58 @@ export default function Footer() {
             <p className="text-xs text-muted/40 mt-2 font-body">
               Ton corps. Pilote par l&apos;IA.
             </p>
+            {/* Social */}
+            <div className="flex items-center gap-4 mt-6">
+              {socials.map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-muted/40 hover:text-volt hover:border-volt/20 transition-all duration-300"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Links */}
-          <nav className="flex flex-wrap gap-8">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-muted/50 hover:text-foreground/70 transition-colors duration-300 font-body"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          {/* Link columns */}
+          <div className="flex flex-wrap gap-16">
+            {/* Produit */}
+            <div>
+              <p className="text-xs font-mono text-muted/50 uppercase tracking-[0.15em] mb-4">
+                Produit
+              </p>
+              <nav className="flex flex-col gap-3">
+                {productLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="text-sm text-muted/50 hover:text-foreground/70 transition-colors duration-300 font-body"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
 
-          {/* Social */}
-          <div className="flex items-center gap-4">
-            {socials.map(({ Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-muted/40 hover:text-volt hover:border-volt/20 transition-all duration-300"
-              >
-                <Icon />
-              </a>
-            ))}
+            {/* Salles de sport */}
+            <div>
+              <p className="text-xs font-mono text-muted/50 uppercase tracking-[0.15em] mb-4">
+                Salles de sport
+              </p>
+              <nav className="flex flex-col gap-3">
+                {gymLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="text-sm text-muted/50 hover:text-foreground/70 transition-colors duration-300 font-body"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
           </div>
         </div>
 
