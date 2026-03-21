@@ -9,9 +9,9 @@ const steps = [
     title: "01",
     content: (
       <div>
-        <h4 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
+        <h3 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
           Calibration instantanee
-        </h4>
+        </h3>
         <p className="text-[#8E8EA0] text-sm md:text-base leading-relaxed font-body">
           Ouvre l&apos;app. L&apos;IA scanne ton corps via la camera. Morphologie,
           mobilite, desequilibres — tout est detecte en 30 secondes. Pas de
@@ -24,9 +24,9 @@ const steps = [
     title: "02",
     content: (
       <div>
-        <h4 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
+        <h3 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
           Ton programme tombe
-        </h4>
+        </h3>
         <p className="text-[#8E8EA0] text-sm md:text-base leading-relaxed font-body">
           En 10 secondes, l&apos;IA genere un programme complet : exercices,
           series, repos, progression. Adapte a TON corps, TON niveau, TES
@@ -39,9 +39,9 @@ const steps = [
     title: "03",
     content: (
       <div>
-        <h4 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
+        <h3 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
           Coach en temps reel
-        </h4>
+        </h3>
         <p className="text-[#8E8EA0] text-sm md:text-base leading-relaxed font-body">
           Pendant ta seance, l&apos;IA observe chaque mouvement. Mauvaise
           posture ? Correction instantanee. Trop facile ? Elle augmente la
@@ -54,9 +54,9 @@ const steps = [
     title: "04",
     content: (
       <div>
-        <h4 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
+        <h3 className="font-display font-[800] text-xl md:text-2xl text-[#F2F2FA] mb-3">
           Tu progresses. Chaque jour.
-        </h4>
+        </h3>
         <p className="text-[#8E8EA0] text-sm md:text-base leading-relaxed font-body">
           Apres chaque seance, l&apos;algorithme apprend. Il connait tes
           patterns, anticipe ta fatigue, optimise ta progression. Plus tu

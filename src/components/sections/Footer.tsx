@@ -108,21 +108,24 @@ export default function Footer() {
           <div className="flex gap-4">
             <a
               href="#"
+              aria-label="Athlit sur Instagram"
               className="text-[#6B6B8A] hover:text-[#F2F2FA] transition-colors"
             >
-              <Instagram className="w-5 h-5" />
+              <Instagram className="w-5 h-5" aria-hidden="true" />
             </a>
             <a
               href="#"
+              aria-label="Athlit sur TikTok"
               className="text-[#6B6B8A] hover:text-[#F2F2FA] transition-colors"
             >
-              <TikTokIcon className="w-5 h-5" />
+              <TikTokIcon className="w-5 h-5" aria-hidden="true" />
             </a>
             <a
               href="#"
+              aria-label="Athlit sur LinkedIn"
               className="text-[#6B6B8A] hover:text-[#F2F2FA] transition-colors"
             >
-              <LinkedInIcon className="w-5 h-5" />
+              <LinkedInIcon className="w-5 h-5" aria-hidden="true" />
             </a>
           </div>
         </div>

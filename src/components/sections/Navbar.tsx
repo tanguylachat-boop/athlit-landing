@@ -21,7 +21,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1200px] mx-auto flex items-center justify-between px-6 md:px-12 h-16">
-        <a href="#" className="font-display font-[800] text-xl text-[#F2F2FA] tracking-tight">
+        <a href="#" aria-label="Athlit — Accueil" className="font-display font-[800] text-xl text-[#F2F2FA] tracking-tight">
           ATHLIT.
         </a>
 
