@@ -79,7 +79,7 @@ export default function Features() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-5">
           {features.map((feature, i) => (
             <motion.div
               key={feature.title}

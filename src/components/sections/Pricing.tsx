@@ -50,6 +50,19 @@ export default function Pricing() {
               </span>
             </div>
 
+            {/* Compteur de places */}
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <div className="flex gap-1">
+                {Array.from({ length: 10 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className={`h-1.5 w-6 rounded-full ${i < 7 ? "bg-[#CDFF00]" : "bg-[#1E1E32]"}`}
+                  />
+                ))}
+              </div>
+              <span className="text-[#CDFF00] text-xs font-mono">27 / 100 places</span>
+            </div>
+
             {/* Prix */}
             <div className="text-center mb-2">
               <div className="flex items-baseline justify-center gap-3">

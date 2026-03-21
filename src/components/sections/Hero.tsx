@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Spotlight } from "@/components/ui/spotlight";
-import { SplineScene } from "@/components/ui/splite";
 import VaporizeTextCycle, { Tag } from "@/components/ui/vapour-text-effect";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { Button } from "@/components/ui/button";
@@ -80,7 +79,7 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            <div className="h-[90px] md:h-[100px]">
+            <div className="overflow-hidden">
               <VaporizeTextCycle
                 texts={[
                   "Ton corps. Pilote par l'IA.",
@@ -88,7 +87,7 @@ export default function Hero() {
                 ]}
                 font={{
                   fontFamily: "var(--font-syne)",
-                  fontSize: "70px",
+                  fontSize: "clamp(36px, 8vw, 72px)",
                   fontWeight: 800,
                 }}
                 color="rgb(205, 255, 0)"
@@ -157,12 +156,39 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Droite 45% */}
-          <div className="w-full lg:w-[45%] h-[400px] lg:h-[500px]">
-            <SplineScene
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-              className="w-full h-full"
-            />
+          {/* Droite 45% — Visual animé */}
+          <div className="w-full lg:w-[45%] h-[400px] lg:h-[500px] flex items-center justify-center">
+            <div className="w-full h-full flex items-center justify-center relative">
+              {/* Cercle principal animé */}
+              <motion.div
+                className="w-64 h-64 rounded-full border border-[#CDFF00]/20 flex items-center justify-center"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              >
+                {/* Cercle intérieur */}
+                <motion.div
+                  className="w-48 h-48 rounded-full border border-[#00FFB2]/20 flex items-center justify-center"
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                >
+                  {/* Logo central */}
+                  <div className="text-4xl font-display font-black text-[#CDFF00]">A</div>
+                </motion.div>
+              </motion.div>
+              {/* Points orbitaux */}
+              {[0, 72, 144, 216, 288].map((deg, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 rounded-full bg-[#CDFF00]/60"
+                  style={{
+                    top: `${50 + 42 * Math.sin((deg * Math.PI) / 180)}%`,
+                    left: `${50 + 42 * Math.cos((deg * Math.PI) / 180)}%`,
+                  }}
+                  animate={{ opacity: [0.3, 1, 0.3], scale: [1, 1.5, 1] }}
+                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
