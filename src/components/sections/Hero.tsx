@@ -42,7 +42,7 @@ function IntroSequence({ onComplete }: { onComplete: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const timer = setTimeout(onComplete, 3200);
+    const timer = setTimeout(onComplete, 2800);
     return () => clearTimeout(timer);
   }, [onComplete]);
 
@@ -164,38 +164,48 @@ function IntroSequence({ onComplete }: { onComplete: () => void }) {
           />
         </motion.div>
 
-        {/* ATHLIT — slam in + glitch */}
-        <div className="overflow-hidden mb-3">
+        {/* ATHLIT — letter by letter with lime glow + glitch */}
+        <div className="mb-3 flex justify-center">
           <motion.div
-            initial={{ y: 110, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex"
+            animate={{
+              x: [0, 0, 0, -6, 8, -4, 5, -1, 0],
+              skewX: [0, 0, 0, -2, 2, -1, 0, 0],
+              filter: [
+                "brightness(1) saturate(1)",
+                "brightness(1) saturate(1)",
+                "brightness(1) saturate(1)",
+                "brightness(3) saturate(2)",
+                "brightness(1) saturate(1)",
+                "brightness(2.5) saturate(1.5)",
+                "brightness(1) saturate(1)",
+                "brightness(1) saturate(1)",
+              ],
+            }}
+            transition={{ delay: 1.05, duration: 0.38, ease: "linear" }}
           >
-            <motion.div
-              animate={{
-                x: [0, 0, 0, -6, 8, -4, 5, -1, 0, 0],
-                skewX: [0, 0, 0, -2, 2, -1, 0, 0],
-                filter: [
-                  "brightness(1) saturate(1)",
-                  "brightness(1) saturate(1)",
-                  "brightness(1) saturate(1)",
-                  "brightness(3) saturate(2)",
-                  "brightness(1) saturate(1)",
-                  "brightness(2.5) saturate(1.5)",
-                  "brightness(1) saturate(1)",
-                  "brightness(1) saturate(1)",
-                ],
-              }}
-              transition={{ delay: 0.88, duration: 0.38, ease: "linear" }}
-              className="font-display font-black text-[#CDFF00] text-glow-volt"
-              style={{
-                fontSize: "clamp(68px, 17vw, 195px)",
-                lineHeight: 0.88,
-                letterSpacing: "-0.04em",
-              }}
-            >
-              ATHLIT
-            </motion.div>
+            {"ATHLIT".split("").map((letter, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 50, filter: "blur(10px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{
+                  delay: 0.1 + i * 0.085,
+                  duration: 0.44,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="font-display font-black text-[#CDFF00] inline-block"
+                style={{
+                  fontSize: "clamp(68px, 17vw, 195px)",
+                  lineHeight: 0.88,
+                  letterSpacing: "-0.04em",
+                  textShadow:
+                    "0 0 25px rgba(205,255,0,0.85), 0 0 60px rgba(205,255,0,0.45), 0 0 120px rgba(205,255,0,0.18)",
+                }}
+              >
+                {letter}
+              </motion.span>
+            ))}
           </motion.div>
         </div>
 
@@ -218,7 +228,7 @@ function IntroSequence({ onComplete }: { onComplete: () => void }) {
           <motion.p
             initial={{ y: 28, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 1.1, duration: 0.5, ease: "easeOut" }}
+            transition={{ delay: 1.25, duration: 0.5, ease: "easeOut" }}
             className="font-mono text-[#A8A8C0] uppercase tracking-[0.25em] text-xs md:text-sm"
           >
             Ton coach IA. Zéro compromis.
