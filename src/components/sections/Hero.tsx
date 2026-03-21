@@ -63,7 +63,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-[1200px] mx-auto w-full px-6 md:px-12 py-32">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-0">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Gauche 55% */}
           <div className="w-full lg:w-[55%] flex flex-col gap-6">
             <motion.div

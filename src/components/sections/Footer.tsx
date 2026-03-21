@@ -49,8 +49,8 @@ const gymLinks = ["Solution Salles", "Dashboard Admin", "Contactez-nous"];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#1E1E32] py-16 px-6 md:px-12">
-      <div className="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="border-t border-[#1E1E32] py-32 px-6 md:px-12">
+      <div className="max-w-[1200px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Logo */}
         <div>
           <span className="font-display font-[800] text-xl text-[#F2F2FA] block mb-3">

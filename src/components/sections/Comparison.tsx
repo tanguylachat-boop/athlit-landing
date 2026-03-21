@@ -102,7 +102,7 @@ export default function Comparison() {
           </h2>
         </motion.div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-[800px] mx-auto">
           <table className="w-full min-w-[600px]">
             <thead>
               <tr className="border-b border-[#1E1E32]">
