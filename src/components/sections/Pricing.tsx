@@ -100,6 +100,11 @@ export default function Pricing() {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
+              onClick={() =>
+                document
+                  .getElementById("rejoindre")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
               className="w-full py-4 bg-[#CDFF00] text-[#04040A] font-body font-semibold text-sm rounded-xl glow-volt"
             >
               Rejoindre les 100 fondateurs

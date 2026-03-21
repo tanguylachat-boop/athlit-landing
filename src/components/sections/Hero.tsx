@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, animate } from "framer-motion";
+import { motion, animate } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SplineScene } from "@/components/ui/splite";
 import { Card } from "@/components/ui/card";
@@ -11,26 +11,26 @@ import { Spotlight } from "@/components/ui/spotlight";
 function AnimatedCounter({
   target,
   suffix = "",
+  start,
 }: {
   target: number;
   suffix?: string;
+  start: boolean;
 }) {
   const [value, setValue] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
 
   useEffect(() => {
-    if (!inView) return;
+    if (!start) return;
     const controls = animate(0, target, {
       duration: 2,
       ease: "easeOut",
       onUpdate: (v) => setValue(Math.round(v)),
     });
     return () => controls.stop();
-  }, [inView, target]);
+  }, [start, target]);
 
   return (
-    <span ref={ref}>
+    <span>
       {suffix === "/7" ? `${value}/7` : value}
       {suffix !== "/7" && suffix}
     </span>
@@ -281,7 +281,7 @@ export default function Hero() {
               >
                 <div>
                   <p className="font-display font-extrabold text-[28px] text-[#CDFF00]">
-                    <AnimatedCounter target={100} />
+                    <AnimatedCounter target={100} start={introComplete} />
                   </p>
                   <p className="font-body text-[13px] text-[#6B6B8A]">
                     Fondateurs
@@ -289,7 +289,7 @@ export default function Hero() {
                 </div>
                 <div>
                   <p className="font-display font-extrabold text-[28px] text-[#CDFF00]">
-                    <AnimatedCounter target={24} suffix="/7" />
+                    <AnimatedCounter target={24} suffix="/7" start={introComplete} />
                   </p>
                   <p className="font-body text-[13px] text-[#6B6B8A]">
                     Coach IA

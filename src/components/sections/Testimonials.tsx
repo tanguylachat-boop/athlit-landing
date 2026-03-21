@@ -6,17 +6,17 @@ import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
 
 const col1 = [
   {
-    text: "J'ai corrige mon squat en 3 semaines. Mon kine m'a demande ce que j'avais change. C'est Athlit.",
+    text: "J'ai corrigé mon squat en 3 semaines. Mon kiné m'a demandé ce que j'avais changé. C'est Athlit.",
     name: "Julien M.",
-    role: "Geneve",
+    role: "Genève",
   },
   {
-    text: "Je pensais que c'etait un gadget. Apres le body scan, j'ai compris que c'etait un autre niveau. Bluffant.",
+    text: "Je pensais que c'était un gadget. Après le body scan, j'ai compris que c'était un autre niveau. Bluffant.",
     name: "Sarah L.",
     role: "Lausanne",
   },
   {
-    text: "L'IA detecte des desequilibres qu'aucun coach en salle ne m'avait signales. En 30 secondes.",
+    text: "L'IA détecte des déséquilibres qu'aucun coach en salle ne m'avait signalés. En 30 secondes.",
     name: "Thomas R.",
     role: "Fribourg",
   },
@@ -24,17 +24,17 @@ const col1 = [
 
 const col2 = [
   {
-    text: "+18kg au squat en 8 semaines. Chaque seance est calibree sur ma fatigue du jour. Aucune app ne fait ca.",
+    text: "+18kg au squat en 8 semaines. Chaque séance est calibrée sur ma fatigue du jour. Aucune app ne fait ça.",
     name: "Marc D.",
     role: "Zurich",
   },
   {
-    text: "Le coaching adaptatif est addictif. L'app sait quand je peux pousser et quand je dois recuperer. Magique.",
+    text: "Le coaching adaptatif est addictif. L'app sait quand je peux pousser et quand je dois récupérer. Magique.",
     name: "Lea B.",
-    role: "Neuchatel",
+    role: "Neuchâtel",
   },
   {
-    text: "J'ai teste Freeletics, Nike Training, Hevy. Athlit est la seule app qui me corrige en temps reel.",
+    text: "J'ai testé Freeletics, Nike Training, Hevy. Athlit est la seule app qui me corrige en temps réel.",
     name: "Kevin P.",
     role: "Berne",
   },
@@ -42,17 +42,17 @@ const col2 = [
 
 const col3 = [
   {
-    text: "Le suivi sommeil a transforme ma recuperation. Je ne savais pas que je m'entrainais fatigue.",
+    text: "Le suivi sommeil a transformé ma récupération. Je ne savais pas que je m'entraînais fatigué.",
     name: "Sophie M.",
     role: "Montreux",
   },
   {
-    text: "Un vrai coach personnel dans ma poche. Sauf qu'il ne prend pas de vacances et qu'il coute 10 balles.",
+    text: "Un vrai coach personnel dans ma poche. Sauf qu'il ne prend pas de vacances et qu'il coûte 10 balles.",
     name: "Artan K.",
-    role: "Geneve",
+    role: "Genève",
   },
   {
-    text: "Resultats visibles en 2 semaines. Mon entourage m'a demande si j'avais change de coach. Oui — c'est une IA.",
+    text: "Résultats visibles en 2 semaines. Mon entourage m'a demandé si j'avais changé de coach. Oui — c'est une IA.",
     name: "Nina C.",
     role: "Lausanne",
   },
@@ -73,7 +73,7 @@ export default function Testimonials() {
         >
           <h2 className="font-display font-[800] text-3xl md:text-5xl text-[#F2F2FA]">
             Ils n&apos;y croyaient pas.{" "}
-            <span className="text-[#CDFF00]">Puis ils ont essaye.</span>
+            <span className="text-[#CDFF00]">Puis ils ont essayé.</span>
           </h2>
         </motion.div>
 
