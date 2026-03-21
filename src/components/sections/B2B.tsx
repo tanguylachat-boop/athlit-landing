@@ -9,22 +9,22 @@ const cards = [
   {
     icon: CreditCard,
     title: "Abonnement digital",
-    desc: "Tes adherents souscrivent depuis l'app. Badge QR dans Apple Wallet pour scanner a l'entree. Fini les cartes en plastique.",
+    desc: "Tes adhérents souscrivent depuis l'app. Badge QR dans Apple Wallet pour scanner à l'entrée. Fini les cartes en plastique.",
   },
   {
     icon: Users,
     title: "Coach IA ou physique",
-    desc: "Tes adherents choisissent : le coach IA integre ou tes coachs avec reservation. Tu gardes le controle.",
+    desc: "Tes adhérents choisissent : le coach IA intégré ou tes coachs avec réservation. Tu gardes le contrôle.",
   },
   {
     icon: Trophy,
     title: "Communaute & Defis",
-    desc: "Espace prive pour ta salle. Defis semaine/mois. Classements. Tes adherents partagent leurs resultats avec TON branding.",
+    desc: "Espace privé pour ta salle. Défis semaine/mois. Classements. Tes adhérents partagent leurs résultats avec TON branding.",
   },
   {
     icon: LayoutDashboard,
     title: "Dashboard admin",
-    desc: "Adherents, revenus, coachs, communication — tout dans un dashboard. Analytics en temps reel.",
+    desc: "Adhérents, revenus, coachs, communication — tout dans un dashboard. Analytics en temps réel.",
   },
 ];
 
@@ -45,12 +45,12 @@ export default function B2B() {
             POUR LES SALLES
           </span>
           <h2 className="font-display font-[800] text-3xl md:text-5xl mb-4">
-            <span className="text-[#F2F2FA]">Tes adherents meritent </span>
+            <span className="text-[#F2F2FA]">Tes adhérents méritent </span>
             <span className="text-[#00FFB2]">mieux qu&apos;un PDF.</span>
           </h2>
           <p className="text-[#8E8EA0] text-base md:text-lg max-w-2xl leading-relaxed font-body">
-            Transforme ta salle en salle connectee. Abonnements, coaching,
-            communaute — tout dans une app a ton branding.
+            Transforme ta salle en salle connectée. Abonnements, coaching,
+            communauté — tout dans une app à ton branding.
           </p>
         </motion.div>
 
@@ -93,7 +93,7 @@ export default function B2B() {
           className="flex flex-col sm:flex-row items-center gap-4"
         >
           <span className="text-[#F2F2FA] text-sm font-body">
-            Vous gerez une salle ?
+            Vous gérez une salle ?
           </span>
           <a
             href="mailto:hello@athlit.ch"
@@ -104,7 +104,7 @@ export default function B2B() {
         </motion.div>
 
         <p className="text-[#6B6B8A] text-xs font-mono mt-6">
-          Deploiement en Suisse romande - Geneve &amp; Lausanne - CHF 490/mois
+          Déploiement en Suisse romande - Genève &amp; Lausanne - CHF 490/mois
         </p>
       </div>
     </section>

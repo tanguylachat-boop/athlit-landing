@@ -5,13 +5,13 @@ import { useRef } from "react";
 import { Check } from "lucide-react";
 
 const advantages = [
-  "Body Scan IA illimite",
+  "Body Scan IA illimité",
   "Coach adaptatif 24/7",
-  "Correction posture temps reel",
-  "Plan nutrition personnalise",
-  "Programmes generes sur mesure",
-  "Gamification complete",
-  "Acces prioritaire a tout",
+  "Correction posture temps réel",
+  "Plan nutrition personnalisé",
+  "Programmes générés sur mesure",
+  "Gamification complète",
+  "Accès prioritaire à tout",
 ];
 
 export default function Pricing() {
@@ -31,8 +31,8 @@ export default function Pricing() {
             OFFRE FONDATEURS
           </span>
           <h2 className="font-display font-[800] text-3xl md:text-5xl">
-            <span className="text-[#F2F2FA]">Le prix d&apos;un kebab. </span>
-            <span className="text-[#CDFF00]">Par mois.</span>
+            <span className="text-[#F2F2FA]">9.90 CHF/mois. </span>
+            <span className="text-[#CDFF00]">Ton coach ne prend jamais de pause.</span>
           </h2>
         </motion.div>
 
@@ -79,7 +79,7 @@ export default function Pricing() {
             </div>
 
             <p className="text-center text-[#6B6B8A] text-xs font-mono mb-8">
-              Prix bloque a vie. Quand on ferme, c&apos;est fini.
+              Prix bloqué à vie. Quand on ferme, c&apos;est fini.
             </p>
 
             {/* Avantages */}
@@ -106,7 +106,7 @@ export default function Pricing() {
             </motion.button>
 
             <p className="text-center text-[#6B6B8A] text-xs font-mono mt-4">
-              73 places restantes. Apres, c&apos;est 19.90.
+              73 places restantes. Après, c&apos;est 19.90.
             </p>
           </div>
         </motion.div>

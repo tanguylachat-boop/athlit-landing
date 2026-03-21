@@ -61,7 +61,7 @@ export default function Footer() {
             ATHLIT.
           </span>
           <p className="text-[#6B6B8A] text-sm font-body leading-relaxed">
-            Ton coach fitness propulse par l&apos;intelligence artificielle.
+            Ton coach fitness propulsé par l&apos;intelligence artificielle.
             Swiss Made.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function Footer() {
         {/* Reseaux */}
         <div>
           <span className="text-[#8E8EA0] text-xs font-mono font-medium uppercase tracking-widest mb-4 block">
-            Reseaux
+            Réseaux
           </span>
           <div className="flex gap-4">
             <a

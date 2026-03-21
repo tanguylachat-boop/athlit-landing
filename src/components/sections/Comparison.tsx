@@ -7,7 +7,7 @@ import { Check, X } from "lucide-react";
 const rows = [
   { feature: "Body Scan IA", athlit: true, apps: false, coach: false },
   {
-    feature: "Correction Posture temps reel",
+    feature: "Correction Posture temps réel",
     athlit: true,
     apps: false,
     coach: "partiel",
@@ -19,7 +19,7 @@ const rows = [
     coach: false,
   },
   {
-    feature: "Nutrition IA integree",
+    feature: "Nutrition IA intégrée",
     athlit: true,
     apps: false,
     coach: false,
@@ -94,7 +94,7 @@ export default function Comparison() {
           className="mb-16"
         >
           <span className="text-xs font-mono font-medium text-[#CDFF00] tracking-widest uppercase mb-4 block">
-            LA VERITE
+            LA VÉRITÉ
           </span>
           <h2 className="font-display font-[800] text-3xl md:text-5xl">
             <span className="text-[#F2F2FA]">Athlit vs </span>
@@ -103,21 +103,21 @@ export default function Comparison() {
         </motion.div>
 
         <div className="overflow-x-auto max-w-[800px] mx-auto">
-          <table className="w-full min-w-[600px]">
+          <table className="w-full min-w-[520px]">
             <thead>
               <tr className="border-b border-[#1E1E32]">
-                <th className="text-left py-4 pr-4 text-[#8E8EA0] font-mono text-xs font-medium uppercase tracking-wider">
-                  Fonctionnalite
+                <th className="text-left py-4 pr-4 text-[#8E8EA0] font-mono text-xs font-medium uppercase tracking-wider sticky left-0 bg-[#04040A] z-10 min-w-[130px]">
+                  Fonctionnalité
                 </th>
                 <th className="py-4 px-4 text-center bg-[rgba(205,255,0,0.03)] rounded-t-xl">
                   <span className="text-[#CDFF00] font-display font-[800] text-sm">
                     Athlit
                   </span>
                 </th>
-                <th className="py-4 px-4 text-center text-[#8E8EA0] font-mono text-xs font-medium">
+                <th className="py-4 px-4 text-center text-[#8E8EA0] font-mono text-xs font-medium whitespace-nowrap">
                   Apps classiques
                 </th>
-                <th className="py-4 px-4 text-center text-[#8E8EA0] font-mono text-xs font-medium">
+                <th className="py-4 px-4 text-center text-[#8E8EA0] font-mono text-xs font-medium whitespace-nowrap">
                   Coach perso
                 </th>
               </tr>
@@ -125,7 +125,7 @@ export default function Comparison() {
             <tbody>
               {rows.map((row, i) => (
                 <tr key={row.feature} className="border-b border-[#1E1E32]/50">
-                  <td className="py-4 pr-4 text-[#F2F2FA] text-sm font-body">
+                  <td className="py-4 pr-4 text-[#F2F2FA] text-sm font-body sticky left-0 bg-[#04040A] z-10">
                     {row.feature}
                   </td>
                   <td className="py-4 px-4 bg-[rgba(205,255,0,0.03)]">

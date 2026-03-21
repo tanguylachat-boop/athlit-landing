@@ -19,17 +19,17 @@ const features = [
   {
     icon: Scan,
     title: "Body Scan IA",
-    desc: "En 30 secondes, l'IA cartographie ton corps. Desequilibres, points faibles, potentiel cache — tout ce qu'un miroir ne te dira jamais.",
+    desc: "En 30 secondes, l'IA cartographie ton corps. Déséquilibres, points faibles, potentiel caché — tout ce qu'un miroir ne te dira jamais.",
   },
   {
     icon: Eye,
     title: "Correction Posture",
-    desc: "L'IA observe chaque rep en temps reel. Mauvais angle ? Elle te corrige avant que tu te blesses. Comme un coach qui ne regarde jamais son telephone.",
+    desc: "L'IA observe chaque rep en temps réel. Mauvais angle ? Elle te corrige avant que tu te blesses. Comme un coach qui ne regarde jamais son téléphone.",
   },
   {
     icon: Brain,
     title: "Coach Adaptatif",
-    desc: "Mal dormi ? L'IA le sait et adapte ta seance. En forme ? Elle te pousse. Chaque workout est unique parce que tu changes chaque jour.",
+    desc: "Mal dormi ? L'IA le sait et adapte ta séance. En forme ? Elle te pousse. Chaque workout est unique parce que tu changes chaque jour.",
   },
   {
     icon: Apple,
@@ -39,22 +39,22 @@ const features = [
   {
     icon: Trophy,
     title: "Gamification",
-    desc: "Streaks, XP, badges, classements. Chaque seance rapporte des points. Tu ne rates plus un entrainement parce que rater, ca fait mal.",
+    desc: "Streaks, XP, badges, classements. Chaque séance rapporte des points. Tu ne rates plus un entraînement parce que rater, ça fait mal.",
   },
   {
     icon: Target,
     title: "Calibration J0",
-    desc: "Pas de questionnaire a la con. Des ta premiere seance, l'IA mesure tes capacites reelles. Ton programme est calibre sur toi, pas sur une moyenne.",
+    desc: "Pas de questionnaire à la con. Dès ta première séance, l'IA mesure tes capacités réelles. Ton programme est calibré sur toi, pas sur une moyenne.",
   },
   {
     icon: Moon,
-    title: "Suivi Sommeil & Recuperation",
+    title: "Suivi Sommeil & Récupération",
     desc: "Connecte a Apple Health. L'IA analyse ton HRV et ton sommeil pour calculer un Recovery Score. Tu sais exactement quand pousser.",
   },
   {
     icon: ShoppingBag,
     title: "Marketplace",
-    desc: "Vetements, accessoires, complements — selectionnes par ton coach IA selon tes objectifs. Pas de pub. Que des recommandations pertinentes.",
+    desc: "Vêtements, accessoires, compléments — sélectionnés par ton coach IA selon tes objectifs. Pas de pub. Que des recommandations pertinentes.",
   },
 ];
 

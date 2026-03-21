@@ -17,8 +17,8 @@
   --color-card: #0A0A14;
   --color-card-foreground: #E8E8ED;
   --color-muted-foreground: #6B6B80;
-  --font-display: var(--font-syne);
-  --font-body: var(--font-outfit);
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-dm-sans);
   --font-mono: var(--font-ibm-plex-mono);
 }
 

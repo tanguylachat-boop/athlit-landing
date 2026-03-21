@@ -26,7 +26,7 @@ export default function FinalCTA() {
             <span className="text-[#CDFF00]">s&apos;entrainer tout seul.</span>
           </h2>
           <p className="text-[#8E8EA0] text-base md:text-lg mb-10 font-body">
-            Laisse ton email. Sois parmi les 100 premiers. Places limitees.
+            Laisse ton email. Sois parmi les 100 premiers. Places limitées.
           </p>
 
           <motion.div

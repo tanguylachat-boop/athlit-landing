@@ -8,7 +8,7 @@ export default function AppShowcase() {
       <ContainerScroll
         titleComponent={
           <h2 className="font-display font-[800] text-3xl md:text-5xl mb-6">
-            <span className="text-[#F2F2FA]">Decouvre </span>
+            <span className="text-[#F2F2FA]">Découvre </span>
             <span className="text-[#CDFF00]">l&apos;experience Athlit</span>
           </h2>
         }
@@ -62,7 +62,7 @@ export default function AppShowcase() {
 
           {/* CTA Button */}
           <button className="w-full py-3.5 bg-[#CDFF00] text-[#04040A] font-body font-semibold text-sm rounded-xl">
-            COMMENCER LA SEANCE
+            COMMENCER LA SÉANCE
           </button>
 
           {/* Bottom Cards */}
