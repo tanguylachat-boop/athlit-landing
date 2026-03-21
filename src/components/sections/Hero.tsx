@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, animate } from "framer-motion";
+import { motion, AnimatePresence, useInView, animate } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SplineScene } from "@/components/ui/splite";
 import { Card } from "@/components/ui/card";
@@ -37,73 +37,214 @@ function AnimatedCounter({
   );
 }
 
-/* ── Intro Animation ── */
+/* ── Cinematic Intro Animation ── */
 function IntroSequence({ onComplete }: { onComplete: () => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
   useEffect(() => {
-    const timer = setTimeout(onComplete, 2500);
+    const timer = setTimeout(onComplete, 3200);
     return () => clearTimeout(timer);
   }, [onComplete]);
 
+  /* Particle system */
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const W = (canvas.width = window.innerWidth);
+    const H = (canvas.height = window.innerHeight);
+    const cx = W / 2;
+    const cy = H / 2;
+
+    const COLORS = [
+      "rgba(205,255,0,",
+      "rgba(0,255,178,",
+      "rgba(255,255,255,",
+    ];
+
+    const particles = Array.from({ length: 90 }, () => {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 2.2 + 0.4;
+      return {
+        x: cx + (Math.random() - 0.5) * 50,
+        y: cy + (Math.random() - 0.5) * 50,
+        vx: Math.cos(angle) * speed * 0.28,
+        vy: Math.sin(angle) * speed * 0.28 - Math.random() * 1.9,
+        size: Math.random() * 2.2 + 0.3,
+        alpha: Math.random() * 0.7 + 0.3,
+        decay: Math.random() * 0.006 + 0.0015,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      };
+    });
+
+    let animId: number;
+    const draw = () => {
+      ctx.fillStyle = "rgba(4,4,10,0.18)";
+      ctx.fillRect(0, 0, W, H);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy -= 0.008;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          const a = Math.random() * Math.PI * 2;
+          const s = Math.random() * 2.2 + 0.4;
+          p.x = cx + (Math.random() - 0.5) * 60;
+          p.y = cy + (Math.random() - 0.5) * 60;
+          p.vx = Math.cos(a) * s * 0.28;
+          p.vy = Math.sin(a) * s * 0.28 - Math.random() * 1.9;
+          p.alpha = Math.random() * 0.7 + 0.3;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color + p.alpha.toFixed(2) + ")";
+        ctx.fill();
+      }
+      animId = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => cancelAnimationFrame(animId);
+  }, []);
+
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#04040A]"
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#04040A] overflow-hidden"
+      exit={{ opacity: 0, scale: 1.04 }}
+      transition={{ duration: 0.5, ease: "easeIn" }}
     >
-      {/* Pulsing glow */}
-      <motion.div
-        className="absolute rounded-full"
-        style={{
-          width: 160,
-          height: 160,
-          background:
-            "radial-gradient(circle, rgba(205,255,0,0.15), transparent 70%)",
-          filter: "blur(40px)",
-        }}
-        animate={{ scale: [1, 1.3, 1], opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      {/* Canvas particles */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+        style={{ opacity: 0.7 }}
       />
 
-      {/* Circle */}
+      {/* Central glow burst */}
       <motion.div
-        initial={{ y: -100, scale: 0 }}
-        animate={{ y: 0, scale: 1 }}
-        transition={{
-          type: "spring",
-          stiffness: 200,
-          damping: 15,
-          duration: 0.8,
-        }}
-        className="w-20 h-20 rounded-full flex items-center justify-center relative z-10"
+        className="absolute rounded-full pointer-events-none"
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: [0, 2.8, 2], opacity: [0, 0.55, 0.18] }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
         style={{
-          background: "linear-gradient(135deg, #CDFF00, #00FFB2)",
+          width: 560,
+          height: 560,
+          background:
+            "radial-gradient(circle, rgba(205,255,0,0.22) 0%, rgba(205,255,0,0.05) 50%, transparent 70%)",
+          filter: "blur(55px)",
         }}
-      >
-        <svg
-          width="36"
-          height="36"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="white"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="12" r="3" />
-          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M16.36 16.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M16.36 7.64l1.42-1.42" />
-          <circle cx="12" cy="12" r="8" opacity="0.3" />
-        </svg>
-      </motion.div>
+      />
 
-      {/* Subtitle */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.6 }}
-        className="font-display font-medium text-[18px] text-[#A8A8C0] mt-6"
-      >
-        Ton coach personnel IA est enfin là.
-      </motion.p>
+      {/* Content */}
+      <div className="relative z-10 text-center px-8 select-none">
+        {/* Corner brackets */}
+        <motion.div
+          className="absolute pointer-events-none"
+          initial={{ opacity: 0, scale: 1.4 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3, duration: 0.55, ease: "easeOut" }}
+          style={{ inset: "-28px" }}
+        >
+          <div
+            className="absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-[#CDFF00]"
+            style={{ opacity: 0.75 }}
+          />
+          <div
+            className="absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-[#CDFF00]"
+            style={{ opacity: 0.75 }}
+          />
+          <div
+            className="absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-[#CDFF00]"
+            style={{ opacity: 0.75 }}
+          />
+          <div
+            className="absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-[#CDFF00]"
+            style={{ opacity: 0.75 }}
+          />
+        </motion.div>
+
+        {/* ATHLIT — slam in + glitch */}
+        <div className="overflow-hidden mb-3">
+          <motion.div
+            initial={{ y: 110, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <motion.div
+              animate={{
+                x: [0, 0, 0, -6, 8, -4, 5, -1, 0, 0],
+                skewX: [0, 0, 0, -2, 2, -1, 0, 0],
+                filter: [
+                  "brightness(1) saturate(1)",
+                  "brightness(1) saturate(1)",
+                  "brightness(1) saturate(1)",
+                  "brightness(3) saturate(2)",
+                  "brightness(1) saturate(1)",
+                  "brightness(2.5) saturate(1.5)",
+                  "brightness(1) saturate(1)",
+                  "brightness(1) saturate(1)",
+                ],
+              }}
+              transition={{ delay: 0.88, duration: 0.38, ease: "linear" }}
+              className="font-display font-black text-[#CDFF00] text-glow-volt"
+              style={{
+                fontSize: "clamp(68px, 17vw, 195px)",
+                lineHeight: 0.88,
+                letterSpacing: "-0.04em",
+              }}
+            >
+              ATHLIT
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Line */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ delay: 0.78, duration: 0.55, ease: "easeOut" }}
+          className="h-px mx-auto mb-4"
+          style={{
+            width: "clamp(100px, 25vw, 210px)",
+            transformOrigin: "left",
+            background:
+              "linear-gradient(90deg, #CDFF00, rgba(0,255,178,0.6), transparent)",
+          }}
+        />
+
+        {/* Tagline */}
+        <div className="overflow-hidden">
+          <motion.p
+            initial={{ y: 28, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 1.1, duration: 0.5, ease: "easeOut" }}
+            className="font-mono text-[#A8A8C0] uppercase tracking-[0.25em] text-xs md:text-sm"
+          >
+            Ton coach IA. Zéro compromis.
+          </motion.p>
+        </div>
+      </div>
+
+      {/* Scan line sweep */}
+      <motion.div
+        className="absolute left-0 right-0 h-px pointer-events-none"
+        initial={{ top: 0, opacity: 0 }}
+        animate={{ top: "100%", opacity: [0, 0.9, 0.9, 0] }}
+        transition={{ delay: 0.35, duration: 1.5, ease: "easeInOut" }}
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 0%, rgba(205,255,0,0.95) 50%, transparent 100%)",
+        }}
+      />
+
+      {/* Exit flash */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none bg-[#CDFF00]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 0, 0, 0.13, 0] }}
+        transition={{ duration: 3.2, times: [0, 0.64, 0.77, 0.84, 1] }}
+      />
     </motion.div>
   );
 }
@@ -128,10 +269,12 @@ export default function Hero() {
         }}
       />
 
-      {/* Intro */}
-      {!introComplete && (
-        <IntroSequence onComplete={() => setIntroComplete(true)} />
-      )}
+      {/* Cinematic intro */}
+      <AnimatePresence>
+        {!introComplete && (
+          <IntroSequence onComplete={() => setIntroComplete(true)} />
+        )}
+      </AnimatePresence>
 
       {/* Hero content */}
       <motion.div
@@ -146,6 +289,56 @@ export default function Hero() {
             className="-top-40 left-0 md:left-60 md:-top-20"
             fill="#CDFF00"
           />
+
+          {/* Mobile-only gradient visual (replaces Spline on small screens) */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none lg:hidden">
+            <motion.div
+              className="absolute rounded-full"
+              animate={{ scale: [1, 1.25, 1], opacity: [0.55, 0.85, 0.55] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              style={{
+                top: "12%",
+                right: "-15%",
+                width: 300,
+                height: 300,
+                background:
+                  "radial-gradient(circle, rgba(205,255,0,0.16) 0%, rgba(0,255,178,0.07) 50%, transparent 70%)",
+                filter: "blur(55px)",
+              }}
+            />
+            <motion.div
+              className="absolute rounded-full"
+              animate={{ scale: [1.2, 1, 1.2], opacity: [0.3, 0.5, 0.3] }}
+              transition={{
+                duration: 7,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 2.5,
+              }}
+              style={{
+                bottom: "22%",
+                right: "8%",
+                width: 180,
+                height: 180,
+                background:
+                  "radial-gradient(circle, rgba(0,255,178,0.12) 0%, transparent 70%)",
+                filter: "blur(40px)",
+              }}
+            />
+            {/* Thin diagonal accent line */}
+            <div
+              className="absolute"
+              style={{
+                top: "15%",
+                right: "10%",
+                width: "1px",
+                height: "30vh",
+                background:
+                  "linear-gradient(to bottom, transparent, rgba(205,255,0,0.25), transparent)",
+                transform: "rotate(15deg)",
+              }}
+            />
+          </div>
 
           <div className="flex flex-col lg:flex-row h-full min-h-screen max-w-[1200px] mx-auto px-6 md:px-12">
             {/* Left content — 55% */}
@@ -227,11 +420,11 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={introComplete ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 1.2, duration: 0.5 }}
-                className="flex flex-wrap gap-4 mt-8"
+                className="flex flex-col sm:flex-row gap-4 mt-8"
               >
                 <a
                   href="#rejoindre"
-                  className="font-display font-bold text-[15px] bg-[#CDFF00] text-[#04040A] rounded-full px-9 py-4 transition-all duration-200 hover:-translate-y-0.5"
+                  className="font-display font-bold text-[15px] bg-[#CDFF00] text-[#04040A] rounded-full px-9 py-4 transition-all duration-200 hover:-translate-y-0.5 text-center"
                   style={{
                     boxShadow: "0 0 30px rgba(205,255,0,0.2)",
                   }}
@@ -240,7 +433,7 @@ export default function Hero() {
                 </a>
                 <a
                   href="#methode"
-                  className="font-display font-semibold text-[15px] text-[#D0D0E0] rounded-full px-9 py-4 transition-all duration-200 hover:border-[rgba(255,255,255,0.25)]"
+                  className="font-display font-semibold text-[15px] text-[#D0D0E0] rounded-full px-9 py-4 transition-all duration-200 hover:border-[rgba(255,255,255,0.25)] text-center"
                   style={{ border: "1px solid rgba(255,255,255,0.1)" }}
                 >
                   Voir la démo
@@ -252,7 +445,7 @@ export default function Hero() {
                 initial={{ opacity: 0 }}
                 animate={introComplete ? { opacity: 1 } : {}}
                 transition={{ delay: 1.4, duration: 0.5 }}
-                className="flex gap-12 mt-12"
+                className="flex gap-6 sm:gap-12 mt-12"
               >
                 <div>
                   <p className="font-display font-extrabold text-[28px] text-[#CDFF00]">
@@ -279,7 +472,7 @@ export default function Hero() {
               </motion.div>
             </div>
 
-            {/* Right content — 45% Spline 3D */}
+            {/* Right content — 45% Spline 3D (desktop only) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={
