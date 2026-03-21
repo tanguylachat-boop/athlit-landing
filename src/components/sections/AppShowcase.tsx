@@ -13,7 +13,7 @@ export default function AppShowcase() {
           </h2>
         }
       >
-        <div className="w-full h-full bg-[#06060C] rounded-2xl p-6 md:p-8 flex flex-col gap-6 overflow-hidden">
+        <div className="w-full h-full bg-[#06060C] rounded-2xl p-6 md:p-8 flex flex-col justify-between overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between">
             <span className="font-display font-[800] text-lg text-[#CDFF00]">
