@@ -1,154 +1,188 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 const productLinks = [
-  { label: "Fonctionnalites", href: "#features" },
-  { label: "Nutrition", href: "#features" },
-  { label: "Sommeil", href: "#features" },
-  { label: "Marketplace", href: "#features" },
-  { label: "Tarif", href: "#pricing" },
+  { label: "Fonctionnalites", href: "#fonctionnalites" },
+  { label: "Nutrition", href: "#nutrition" },
+  { label: "Sommeil", href: "#sommeil" },
+  { label: "Marketplace", href: "#marketplace" },
+  { label: "Tarif", href: "#tarif" },
 ];
 
 const gymLinks = [
-  { label: "Offre B2B", href: "#gym" },
-  { label: "Espace admin", href: "#gym" },
-  { label: "Contactez-nous", href: "mailto:hello@athlit.ch" },
+  { label: "Offre B2B", href: "#salles-de-sport" },
+  { label: "Espace admin", href: "#admin" },
+  { label: "Contact", href: "#contact" },
 ];
 
-function XIcon() {
+function IconInstagram() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <path
-        d="M9.52 6.77L15.48 0h-1.41L8.9 5.88 4.76 0H0l6.25 9.1L0 16h1.41l5.46-6.35L11.24 16H16L9.52 6.77zM7.59 8.97l-.63-.9L1.92 1.04h2.17l4.06 5.81.63.9 5.28 7.56h-2.17L7.59 8.97z"
-        fill="currentColor"
-      />
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }
 
-function InstagramIcon() {
+function IconX() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="12" cy="4" r="0.8" fill="currentColor" />
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 4l6.5 7.5M20 4l-6.5 7.5m0 0L20 20m-6.5-8.5L4 20" />
     </svg>
   );
 }
 
-function LinkedInIcon() {
+function IconLinkedIn() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <rect x="1.5" y="1.5" width="13" height="13" rx="2" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M5 7v4M5 5v.01M7.5 11V8.5a1.5 1.5 0 013 0V11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
     </svg>
   );
 }
 
-const socials = [
-  { Icon: XIcon, href: "#", label: "X" },
-  { Icon: InstagramIcon, href: "#", label: "Instagram" },
-  { Icon: LinkedInIcon, href: "#", label: "LinkedIn" },
+function IconTikTok() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  );
+}
+
+const socialIcons = [
+  { icon: <IconInstagram />, label: "Instagram", href: "#" },
+  { icon: <IconX />, label: "X", href: "#" },
+  { icon: <IconLinkedIn />, label: "LinkedIn", href: "#" },
+  { icon: <IconTikTok />, label: "TikTok", href: "#" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.04]">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-20">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-12">
-          {/* Logo + tagline */}
-          <div className="flex-shrink-0">
+    <footer className="bg-surface border-t border-surface-lighter">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-12 pt-20 pb-12">
+        {/* Three-column grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+          {/* Column 1 — Brand */}
+          <div>
             <a
               href="#"
-              className="font-display font-bold text-xl tracking-tight text-foreground"
+              className="font-display text-volt text-2xl font-bold tracking-wider"
             >
-              ATHLIT<span className="text-volt">.</span>
+              ATHLIT
             </a>
-            <p className="text-xs text-muted/30 mt-3 font-body max-w-[200px] leading-relaxed">
-              Ton corps. Pilote par l&apos;IA.
+            <p className="text-muted text-sm mt-3 font-body">
+              Ton coach personnel IA
             </p>
-            {/* Social */}
-            <div className="flex items-center gap-3 mt-8">
-              {socials.map(({ Icon, href, label }) => (
+            <div className="flex items-center gap-4 mt-6">
+              {socialIcons.map((social) => (
                 <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-muted/30 hover:text-volt hover:border-volt/20 transition-all duration-300"
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="text-muted hover:text-foreground transition-colors duration-200"
                 >
-                  <Icon />
+                  {social.icon}
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Link columns */}
-          <div className="flex flex-wrap gap-20">
-            {/* Produit */}
-            <div>
-              <p className="text-[10px] font-mono text-muted/40 uppercase tracking-[0.2em] mb-5">
-                Produit
-              </p>
-              <nav className="flex flex-col gap-3.5">
-                {productLinks.map((link) => (
+          {/* Column 2 — Produit */}
+          <div>
+            <h4 className="font-display text-foreground text-sm uppercase tracking-widest mb-4">
+              Produit
+            </h4>
+            <ul>
+              {productLinks.map((link) => (
+                <li key={link.label}>
                   <a
-                    key={link.label}
                     href={link.href}
-                    className="text-sm text-muted/40 hover:text-foreground/60 transition-colors duration-300 font-body"
+                    className="text-muted text-sm hover:text-foreground transition-colors duration-200 block mb-2.5 font-body"
                   >
                     {link.label}
                   </a>
-                ))}
-              </nav>
-            </div>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {/* Salles de sport */}
-            <div>
-              <p className="text-[10px] font-mono text-muted/40 uppercase tracking-[0.2em] mb-5">
-                Salles de sport
-              </p>
-              <nav className="flex flex-col gap-3.5">
-                {gymLinks.map((link) => (
+          {/* Column 3 — Salles de sport */}
+          <div>
+            <h4 className="font-display text-foreground text-sm uppercase tracking-widest mb-4">
+              Salles de sport
+            </h4>
+            <ul>
+              {gymLinks.map((link) => (
+                <li key={link.label}>
                   <a
-                    key={link.label}
                     href={link.href}
-                    className="text-sm text-muted/40 hover:text-foreground/60 transition-colors duration-300 font-body"
+                    className="text-muted text-sm hover:text-foreground transition-colors duration-200 block mb-2.5 font-body"
                   >
                     {link.label}
                   </a>
-                ))}
-              </nav>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-20 pt-8 border-t border-white/[0.03] flex flex-col sm:flex-row items-center justify-between gap-4"
-        >
-          <p className="text-[11px] text-muted/20 font-body">
+        {/* Bottom bar */}
+        <div className="mt-16 pt-8 border-t border-surface-lighter flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-muted text-xs font-body">
             &copy; 2026 Athlit &middot; Geneva, Switzerland
           </p>
           <div className="flex items-center gap-6">
             <a
-              href="#"
-              className="text-[11px] text-muted/20 hover:text-muted/40 transition-colors font-body"
-            >
-              Mentions legales
-            </a>
-            <a
-              href="#"
-              className="text-[11px] text-muted/20 hover:text-muted/40 transition-colors font-body"
+              href="#confidentialite"
+              className="text-muted text-xs hover:text-foreground transition-colors duration-200 font-body"
             >
               Confidentialite
             </a>
+            <a
+              href="#conditions"
+              className="text-muted text-xs hover:text-foreground transition-colors duration-200 font-body"
+            >
+              Conditions
+            </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

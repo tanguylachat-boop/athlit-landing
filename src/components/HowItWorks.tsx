@@ -1,261 +1,488 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useInView,
+  AnimatePresence,
+} from "framer-motion";
 
 const steps = [
   {
-    num: "01",
+    number: "01",
     title: "Calibration instantanee",
     description:
-      "L'IA analyse ton corps via la camera de ton telephone. Morphologie, mobilite, desequilibres — tout est detecte en 30 secondes.",
-    screen: "scan",
+      "Reponds a quelques questions et laisse l'IA analyser ton profil complet : morphologie, niveau, objectifs et contraintes.",
   },
   {
-    num: "02",
+    number: "02",
     title: "Programme sur mesure",
     description:
-      "Un programme complet est genere : exercices, series, repos, progression. Adapte a ton niveau exact, pas a une moyenne.",
-    screen: "program",
+      "Ton coach IA genere un programme d'entrainement et nutrition 100% adapte a ton profil unique.",
   },
   {
-    num: "03",
+    number: "03",
     title: "Coaching en temps reel",
     description:
-      "Pendant ta seance, l'IA observe chaque rep. Correction de posture instantanee, ajustement de charge, motivation contextuelle.",
-    screen: "coaching",
+      "Pendant chaque seance, l'IA corrige ta posture, ajuste les charges et te guide en direct.",
   },
   {
-    num: "04",
+    number: "04",
     title: "Evolution continue",
     description:
-      "Apres chaque seance, l'algorithme evolue. Il apprend tes patterns, anticipe ta fatigue et optimise ta progression.",
-    screen: "evolution",
+      "Ton programme s'adapte automatiquement selon tes progres, ta fatigue et tes retours.",
   },
 ];
 
-function MiniScreen({ type }: { type: string }) {
+/* ═══ Phone Screen Components ═══ */
+
+function CalibrationScreen() {
   return (
-    <div
-      className="w-[200px] h-[360px] rounded-[32px] overflow-hidden flex-shrink-0"
-      style={{
-        border: "1.5px solid rgba(255,255,255,0.06)",
-        backgroundColor: "#0A0A14",
-        boxShadow: "0 20px 60px -15px rgba(0,0,0,0.5), 0 0 40px rgba(205,255,0,0.03)",
-      }}
-    >
-      <div className="w-full h-full bg-gradient-to-b from-surface-light/30 to-background p-4 pt-10">
-        {type === "scan" && (
-          <>
-            <div className="w-full h-28 rounded-xl bg-volt/[0.05] border border-volt/[0.08] mb-3 flex items-center justify-center">
-              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-                <circle cx="18" cy="12" r="4" stroke="#CDFF00" strokeWidth="1" opacity="0.6" />
-                <path d="M18 17v9M14 26h8M12 20h12" stroke="#CDFF00" strokeWidth="1" strokeLinecap="round" opacity="0.4" />
-                <path d="M6 6h4M26 6h4M6 30h4M26 30h4" stroke="#CDFF00" strokeWidth="1.5" strokeLinecap="round" opacity="0.3" />
-              </svg>
+    <div className="space-y-4">
+      <div className="text-volt font-mono text-xs uppercase tracking-widest mb-4">
+        Calibration
+      </div>
+      <div className="w-full bg-surface-lighter rounded-full h-2 mb-6">
+        <div
+          className="bg-gradient-to-r from-volt to-teal h-2 rounded-full"
+          style={{ width: "65%" }}
+        />
+      </div>
+      <div className="space-y-3">
+        <div className="bg-surface-lighter rounded-lg p-3">
+          <div className="text-muted text-xs mb-1">Objectif principal</div>
+          <div className="text-foreground text-sm font-medium">
+            Prise de masse
+          </div>
+        </div>
+        <div className="bg-surface-lighter rounded-lg p-3">
+          <div className="text-muted text-xs mb-1">Niveau</div>
+          <div className="text-foreground text-sm font-medium">
+            Intermediaire
+          </div>
+        </div>
+        <div className="bg-surface-lighter rounded-lg p-3">
+          <div className="text-muted text-xs mb-1">Frequence</div>
+          <div className="text-foreground text-sm font-medium">
+            4x / semaine
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProgrammeScreen() {
+  const exercises = [
+    { name: "Squat", sets: "4x8", muscle: "Jambes" },
+    { name: "Developpe couche", sets: "4x10", muscle: "Pectoraux" },
+    { name: "Rowing barre", sets: "3x12", muscle: "Dos" },
+    { name: "Presse epaules", sets: "3x10", muscle: "Epaules" },
+  ];
+  return (
+    <div className="space-y-4">
+      <div className="text-volt font-mono text-xs uppercase tracking-widest mb-4">
+        Programme
+      </div>
+      <div className="text-foreground text-sm font-bold mb-3">
+        Jour 1 — Upper Body
+      </div>
+      <div className="space-y-2">
+        {exercises.map((ex) => (
+          <div
+            key={ex.name}
+            className="flex items-center justify-between bg-surface-lighter rounded-lg p-3"
+          >
+            <div>
+              <div className="text-foreground text-sm font-medium">
+                {ex.name}
+              </div>
+              <div className="text-muted text-xs">{ex.muscle}</div>
             </div>
-            <div className="h-2.5 w-3/4 bg-volt/10 rounded-full mb-2" />
-            <div className="h-2.5 w-1/2 bg-white/[0.04] rounded-full mb-5" />
-            <div className="flex gap-2">
-              <div className="flex-1 h-14 rounded-lg bg-volt/[0.06] border border-volt/[0.06]" />
-              <div className="flex-1 h-14 rounded-lg bg-white/[0.03] border border-white/[0.03]" />
+            <div className="text-volt font-mono text-xs">{ex.sets}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SeanceScreen() {
+  return (
+    <div className="space-y-4">
+      <div className="text-volt font-mono text-xs uppercase tracking-widest mb-4">
+        Seance en cours
+      </div>
+      <div className="text-foreground text-lg font-bold mb-2">
+        Squat — Serie 3/4
+      </div>
+      <div className="flex items-center gap-4 mb-4">
+        <div className="flex-1 bg-surface-lighter rounded-lg p-3 text-center">
+          <div className="text-volt font-mono text-2xl font-bold">80kg</div>
+          <div className="text-muted text-xs">Charge</div>
+        </div>
+        <div className="flex-1 bg-surface-lighter rounded-lg p-3 text-center">
+          <div className="text-teal font-mono text-2xl font-bold">8</div>
+          <div className="text-muted text-xs">Reps</div>
+        </div>
+      </div>
+      <div className="bg-surface-lighter rounded-lg p-3">
+        <div className="text-volt text-xs font-mono mb-1">IA FEEDBACK</div>
+        <div className="text-foreground text-sm">
+          Descends plus bas pour activer les fessiers. Genoux bien alignes.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProgresScreen() {
+  const bars = [40, 55, 50, 65, 60, 75, 80];
+  const labels = ["S1", "S2", "S3", "S4", "S5", "S6", "S7"];
+  return (
+    <div className="space-y-4">
+      <div className="text-volt font-mono text-xs uppercase tracking-widest mb-4">
+        Progres
+      </div>
+      <div className="text-foreground text-sm font-bold mb-2">
+        Volume total (kg)
+      </div>
+      <div className="flex items-end gap-2 h-32">
+        {bars.map((h, i) => (
+          <div key={i} className="flex-1 flex flex-col items-center gap-1">
+            <div
+              className="w-full rounded-sm bg-gradient-to-t from-volt to-teal"
+              style={{ height: `${h}%` }}
+            />
+            <span className="text-muted text-[10px] font-mono">
+              {labels[i]}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="flex gap-4 mt-4">
+        <div className="flex-1 bg-surface-lighter rounded-lg p-3 text-center">
+          <div className="text-volt font-mono text-lg font-bold">+18%</div>
+          <div className="text-muted text-xs">Force</div>
+        </div>
+        <div className="flex-1 bg-surface-lighter rounded-lg p-3 text-center">
+          <div className="text-teal font-mono text-lg font-bold">-3.2%</div>
+          <div className="text-muted text-xs">Masse grasse</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const phoneScreens = [
+  CalibrationScreen,
+  ProgrammeScreen,
+  SeanceScreen,
+  ProgresScreen,
+];
+
+/* ═══ Phone Mockup ═══ */
+
+function PhoneMockup({ activeStep }: { activeStep: number }) {
+  const ActiveScreen = phoneScreens[activeStep];
+  return (
+    <div className="relative w-[240px] h-[480px] mx-auto">
+      <div className="absolute inset-0 rounded-[36px] border-2 border-surface-lighter bg-surface overflow-hidden">
+        {/* Notch */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-background rounded-b-2xl z-10" />
+        {/* Screen content */}
+        <div className="absolute inset-0 pt-10 px-4 pb-6 overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeStep}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+            >
+              <ActiveScreen />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        {/* Home indicator */}
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-20 h-1 bg-surface-lighter rounded-full" />
+      </div>
+    </div>
+  );
+}
+
+/* ═══ Desktop Step Row ═══ */
+
+function DesktopStepRow({
+  step,
+  index,
+  activeStep,
+}: {
+  step: (typeof steps)[number];
+  index: number;
+  activeStep: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const isOdd = index % 2 === 0; // Steps 01, 03 => text left, phone right
+  // Steps 02, 04 => text right, phone left
+
+  return (
+    <div ref={ref} className="relative grid grid-cols-[1fr_80px_1fr] gap-0 min-h-[320px]">
+      {/* Left column */}
+      <div className={`flex items-center ${isOdd ? "justify-end pr-12" : "justify-start pl-12"}`}>
+        {isOdd ? (
+          /* Text content on left */
+          <motion.div
+            className="relative max-w-md text-right"
+            initial={{ opacity: 0, x: -60 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
+          >
+            <div className="absolute -top-6 right-0 font-display text-7xl font-extrabold gradient-text opacity-20 select-none leading-none">
+              {step.number}
             </div>
-          </>
+            <h3 className="font-display text-2xl font-bold text-foreground mb-3 relative">
+              {step.title}
+            </h3>
+            <p className="text-muted text-base leading-relaxed relative">
+              {step.description}
+            </p>
+          </motion.div>
+        ) : (
+          /* Phone on left */
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+          >
+            <PhoneMockup activeStep={index} />
+          </motion.div>
         )}
-        {type === "program" && (
-          <>
-            <div className="text-[8px] font-mono text-volt/60 uppercase tracking-wider mb-3">Programme</div>
-            <div className="space-y-2.5">
-              {["Push A", "Pull B", "Legs C", "Rest"].map((d, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <div className={`w-1.5 h-1.5 rounded-full ${i < 3 ? "bg-volt/50" : "bg-muted/20"}`} />
-                  <div className="flex-1 h-7 rounded bg-white/[0.03]" />
-                  <span className="text-[7px] text-muted/30 font-mono">{["45m", "50m", "55m", "--"][i]}</span>
-                </div>
-              ))}
+      </div>
+
+      {/* Center timeline node */}
+      <div className="flex justify-center relative">
+        <motion.div
+          className="w-16 h-16 rounded-full border-2 border-volt flex items-center justify-center bg-surface relative z-10 mt-[calc(50%-32px)]"
+          animate={
+            isInView
+              ? {
+                  boxShadow: [
+                    "0 0 0px rgba(205,255,0,0)",
+                    "0 0 24px rgba(205,255,0,0.4)",
+                    "0 0 12px rgba(205,255,0,0.25)",
+                  ],
+                }
+              : {}
+          }
+          transition={{ duration: 1.2, ease: "easeOut" }}
+        >
+          <span className="font-mono text-volt text-lg font-semibold">
+            {step.number}
+          </span>
+        </motion.div>
+      </div>
+
+      {/* Right column */}
+      <div className={`flex items-center ${isOdd ? "justify-start pl-12" : "justify-end pr-12"}`}>
+        {isOdd ? (
+          /* Phone on right */
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+          >
+            <PhoneMockup activeStep={index} />
+          </motion.div>
+        ) : (
+          /* Text content on right */
+          <motion.div
+            className="relative max-w-md text-left"
+            initial={{ opacity: 0, x: 60 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
+          >
+            <div className="absolute -top-6 left-0 font-display text-7xl font-extrabold gradient-text opacity-20 select-none leading-none">
+              {step.number}
             </div>
-            <div className="mt-4 h-20 rounded-xl bg-volt/[0.04] border border-volt/[0.06]" />
-          </>
-        )}
-        {type === "coaching" && (
-          <>
-            <div className="w-full h-24 rounded-xl bg-teal/[0.05] border border-teal/[0.08] mb-3 flex items-center justify-center">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path d="M14 4v20M10 8l4-4 4 4" stroke="#00FFB2" strokeWidth="1.2" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="bg-volt/[0.06] rounded-lg p-2.5 mb-3 border border-volt/[0.06]">
-              <div className="h-2 w-full bg-volt/20 rounded-full" />
-            </div>
-            <div className="space-y-2">
-              <div className="h-2.5 w-full bg-white/[0.03] rounded" />
-              <div className="h-2.5 w-3/4 bg-white/[0.03] rounded" />
-            </div>
-          </>
-        )}
-        {type === "evolution" && (
-          <>
-            <div className="text-[8px] font-mono text-teal/60 uppercase tracking-wider mb-3">Progression</div>
-            <div className="flex items-end gap-1 h-24 mb-3">
-              {[30, 45, 40, 55, 50, 65, 60, 75, 72, 85].map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 rounded-t bg-gradient-to-t from-volt/20 to-volt/5"
-                  style={{ height: `${h}%` }}
-                />
-              ))}
-            </div>
-            <div className="flex justify-between text-[7px] font-mono text-muted/30">
-              <span>S1</span>
-              <span>S10</span>
-            </div>
-            <div className="mt-4 h-2.5 w-full bg-volt/10 rounded-full">
-              <div className="h-full w-[85%] bg-volt/40 rounded-full" />
-            </div>
-          </>
+            <h3 className="font-display text-2xl font-bold text-foreground mb-3 relative">
+              {step.title}
+            </h3>
+            <p className="text-muted text-base leading-relaxed relative">
+              {step.description}
+            </p>
+          </motion.div>
         )}
       </div>
     </div>
   );
 }
 
-function StepItem({
+/* ═══ Mobile Step ═══ */
+
+function MobileStep({
   step,
-  isLeft,
 }: {
-  step: (typeof steps)[0];
-  index: number;
-  isLeft: boolean;
+  step: (typeof steps)[number];
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.4 });
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 60 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="relative"
-    >
-      {/* Timeline dot */}
-      <div className="absolute left-6 md:left-1/2 md:-translate-x-1/2 top-3 z-10">
+    <div ref={ref} className="relative flex items-start gap-5 pb-16">
+      {/* Timeline node */}
+      <div className="relative z-10 flex-shrink-0">
         <motion.div
-          className="w-4 h-4 rounded-full border-2 border-volt/50 flex items-center justify-center"
-          style={{ backgroundColor: "#04040A" }}
-          animate={isInView ? { boxShadow: ["0 0 0px rgba(205,255,0,0)", "0 0 20px rgba(205,255,0,0.4)", "0 0 0px rgba(205,255,0,0)"] } : {}}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="w-14 h-14 rounded-full border-2 border-volt flex items-center justify-center bg-surface"
+          animate={
+            isInView
+              ? {
+                  boxShadow: [
+                    "0 0 0px rgba(205,255,0,0)",
+                    "0 0 24px rgba(205,255,0,0.4)",
+                    "0 0 12px rgba(205,255,0,0.25)",
+                  ],
+                }
+              : {}
+          }
+          transition={{ duration: 1.2, ease: "easeOut" }}
         >
-          <div className="w-1.5 h-1.5 rounded-full bg-volt/60" />
+          <span className="font-mono text-volt text-base font-semibold">
+            {step.number}
+          </span>
         </motion.div>
       </div>
 
       {/* Content */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 items-center">
-        {/* Text */}
-        <div
-          className={`pl-16 md:pl-0 ${
-            isLeft
-              ? "md:text-right md:pr-20 md:order-1"
-              : "md:text-left md:pl-20 md:order-2"
-          }`}
-        >
-          <span className="font-mono text-3xl md:text-4xl font-semibold text-volt/15 block mb-3">
-            {step.num}
-          </span>
-          <h3 className="font-display font-bold text-xl md:text-2xl text-foreground mb-4">
-            {step.title}
-          </h3>
-          <p className="text-sm text-muted/60 leading-relaxed max-w-md font-body">
-            {step.description}
-          </p>
+      <motion.div
+        className="flex-1 pt-1"
+        initial={{ opacity: 0, x: 30 }}
+        animate={isInView ? { opacity: 1, x: 0 } : {}}
+        transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+      >
+        <div className="font-display text-5xl font-extrabold gradient-text opacity-20 select-none leading-none mb-2">
+          {step.number}
         </div>
-
-        {/* Screen */}
-        <div
-          className={`hidden md:flex ${
-            isLeft
-              ? "md:order-2 md:pl-20 justify-start"
-              : "md:order-1 md:pr-20 justify-end"
-          }`}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <MiniScreen type={step.screen} />
-          </motion.div>
-        </div>
-      </div>
-    </motion.div>
+        <h3 className="font-display text-2xl font-bold text-foreground mb-3">
+          {step.title}
+        </h3>
+        <p className="text-muted text-base leading-relaxed">
+          {step.description}
+        </p>
+      </motion.div>
+    </div>
   );
 }
 
+/* ═══ Main Component ═══ */
+
 export default function HowItWorks() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const lineHeight = useTransform(scrollYProgress, [0.1, 0.8], ["0%", "100%"]);
+
+  const lineScaleY = useTransform(scrollYProgress, [0.1, 0.85], [0, 1]);
+
+  useEffect(() => {
+    function handleScroll() {
+      if (!sectionRef.current) return;
+      const sectionRect = sectionRef.current.getBoundingClientRect();
+      const viewportCenter = window.innerHeight / 2;
+
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+
+      stepRefs.current.forEach((ref, index) => {
+        if (!ref) return;
+        const rect = ref.getBoundingClientRect();
+        const stepCenter = rect.top + rect.height / 2;
+        const distance = Math.abs(stepCenter - viewportCenter);
+        if (distance < closestDistance && sectionRect.top < viewportCenter) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      setActiveStep(closestIndex);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <section
-      id="how-it-works"
-      ref={sectionRef}
-      className="relative py-32 overflow-hidden"
-    >
-      {/* Background */}
-      <div className="absolute right-0 top-1/4 w-[500px] h-[500px] bg-teal/[0.02] rounded-full blur-[200px] pointer-events-none" />
-
-      <div className="relative max-w-[1200px] mx-auto px-6 md:px-12">
+    <section id="comment-ca-marche" ref={sectionRef}>
+      <div className="section-container">
         {/* Header */}
-        <div className="text-center mb-24">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="text-[11px] font-mono text-teal/50 uppercase tracking-[0.25em] mb-5"
-          >
-            Methode
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{
-              duration: 0.7,
-              delay: 0.1,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="font-display font-bold text-4xl md:text-5xl tracking-tight"
-          >
-            Comment{" "}
-            <span className="text-teal">ca</span>{" "}
-            marche
-          </motion.h2>
+        <div className="text-center mb-20">
+          <h2 className="font-display text-4xl md:text-5xl gradient-text mb-4">
+            Comment ca marche
+          </h2>
+          <p className="text-muted text-lg">
+            De zero a ton programme personnalise en quelques minutes.
+          </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Animated vertical line */}
-          <div className="absolute left-[30px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-px bg-white/[0.04]">
+        {/* ═══ Desktop Layout ═══ */}
+        <div className="hidden md:block relative">
+          {/* Vertical connecting line (center) */}
+          <div className="absolute left-1/2 -translate-x-px top-0 bottom-0 w-0.5">
+            <div className="absolute inset-0 bg-surface-lighter" />
             <motion.div
-              className="w-full bg-gradient-to-b from-volt/50 via-teal/30 to-transparent origin-top"
-              style={{ height: lineHeight }}
+              className="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-volt to-teal origin-top"
+              style={{ scaleY: lineScaleY }}
             />
           </div>
 
           {/* Steps */}
-          <div className="space-y-24 md:space-y-32">
-            {steps.map((step, i) => (
-              <StepItem
-                key={step.num}
-                step={step}
-                index={i}
-                isLeft={i % 2 === 0}
-              />
+          <div className="relative space-y-8">
+            {steps.map((step, index) => (
+              <div
+                key={step.number}
+                ref={(el) => {
+                  stepRefs.current[index] = el;
+                }}
+              >
+                <DesktopStepRow
+                  step={step}
+                  index={index}
+                  activeStep={activeStep}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ═══ Mobile Layout ═══ */}
+        <div className="md:hidden relative">
+          {/* Vertical connecting line (left) */}
+          <div className="absolute left-7 top-0 bottom-0 w-0.5">
+            <div className="absolute inset-0 bg-surface-lighter" />
+            <motion.div
+              className="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-volt to-teal origin-top"
+              style={{ scaleY: lineScaleY }}
+            />
+          </div>
+
+          {/* Steps */}
+          <div className="relative">
+            {steps.map((step, index) => (
+              <div
+                key={step.number}
+                ref={(el) => {
+                  stepRefs.current[index] = el;
+                }}
+              >
+                <MobileStep step={step} />
+              </div>
             ))}
           </div>
         </div>

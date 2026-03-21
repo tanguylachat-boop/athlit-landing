@@ -10,6 +10,10 @@
   --color-volt-dim: #9ACC00;
   --color-teal: #00FFB2;
   --color-muted: #6B6B80;
+  --color-red: #FF3B5C;
+  --color-blue: #3B82F6;
+  --color-amber: #F59E0B;
+  --color-purple: #A855F7;
   --font-display: var(--font-syne);
   --font-body: var(--font-outfit);
   --font-mono: var(--font-ibm-plex-mono);
@@ -50,7 +54,7 @@ body {
   background: #CDFF00;
 }
 
-/* Noise texture overlay */
+/* ═══ NOISE TEXTURE ═══ */
 .noise-overlay {
   position: fixed;
   inset: 0;
@@ -62,20 +66,15 @@ body {
   background-size: 256px 256px;
 }
 
-/* Grid pattern */
-.grid-pattern {
-  background-image:
-    linear-gradient(rgba(205, 255, 0, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(205, 255, 0, 0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-/* Glow utilities */
+/* ═══ GLOW UTILITIES ═══ */
 .glow-volt {
   box-shadow: 0 0 20px rgba(205, 255, 0, 0.25), 0 0 60px rgba(205, 255, 0, 0.08);
 }
 .glow-volt-lg {
   box-shadow: 0 0 40px rgba(205, 255, 0, 0.35), 0 0 100px rgba(205, 255, 0, 0.12);
+}
+.glow-teal {
+  box-shadow: 0 0 20px rgba(0, 255, 178, 0.25), 0 0 60px rgba(0, 255, 178, 0.08);
 }
 .text-glow-volt {
   text-shadow: 0 0 60px rgba(205, 255, 0, 0.4), 0 0 120px rgba(205, 255, 0, 0.15);
@@ -87,7 +86,38 @@ body {
   background-clip: text;
 }
 
-/* Marquee */
+/* ═══ GLASSMORPHISM ═══ */
+.glass {
+  background: rgba(10, 10, 20, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.glass-light {
+  background: rgba(10, 10, 20, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ═══ SECTION CONTAINER ═══ */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 128px 48px;
+}
+@media (max-width: 768px) {
+  .section-container {
+    padding: 80px 20px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+  .section-container {
+    padding: 96px 32px;
+  }
+}
+
+/* ═══ ANIMATIONS ═══ */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -96,7 +126,6 @@ body {
   animation: marquee 35s linear infinite;
 }
 
-/* Pulse dot */
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(1.8); }
@@ -105,7 +134,6 @@ body {
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
-/* Float */
 @keyframes float {
   0%, 100% { transform: rotateY(-8deg) rotateX(5deg) translateY(0); }
   50% { transform: rotateY(-8deg) rotateX(5deg) translateY(-14px); }
@@ -114,7 +142,6 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
-/* Checkmark draw */
 @keyframes draw-check {
   from { stroke-dashoffset: 24; }
   to { stroke-dashoffset: 0; }
@@ -125,8 +152,39 @@ body {
   animation: draw-check 0.4s ease forwards;
 }
 
-/* Line grow */
 @keyframes grow-line {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
+}
+
+@keyframes gradient-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes counter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ═══ REDUCED MOTION ═══ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -3,132 +3,159 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const brands = [
+const LOGOS = [
   "TechCrunch",
   "ProductHunt",
   "Swiss Startup Awards",
-  "Forbes Next",
-  "Web Summit",
-  "Wired",
-  "TechCrunch",
-  "ProductHunt",
-  "Swiss Startup Awards",
-  "Forbes Next",
-  "Web Summit",
-  "Wired",
+  "Forbes",
+  "WebSummit",
 ];
 
 const testimonials = [
   {
-    text: "Apres 3 semaines, ma posture de squat s'est completement transformee. L'IA detecte des choses qu'aucun coach en salle ne m'avait signalees.",
-    name: "Julien M.",
-    role: "Beta testeur · Geneve",
-    stat: "+34% forme",
+    quote:
+      "L'IA qui comprend vraiment mon corps. Jamais eu un programme aussi adapte.",
+    author: "Marc D.",
+    location: "Geneve",
+    stat: "+12kg muscle",
+    initials: "MD",
   },
   {
-    text: "Je pensais que c'etait un gadget de plus. Apres le body scan initial, j'ai compris que c'etait un autre niveau. Completement bluffant.",
-    name: "Sarah L.",
-    role: "Beta testeuse · Lausanne",
-    stat: "12 sem. streak",
+    quote:
+      "Mon coach IA est disponible a 5h du matin comme a 23h. Game changer.",
+    author: "Julie R.",
+    location: "Lausanne",
+    stat: "-8% masse grasse",
+    initials: "JR",
   },
   {
-    text: "Le coaching adaptatif est incroyable. Chaque seance est differente, calibree exactement sur ma progression et ma fatigue du jour.",
-    name: "Marc D.",
-    role: "Beta testeur · Zurich",
-    stat: "+18kg squat",
+    quote:
+      "La calibration initiale m'a bluffee. Il savait exactement ou je partais.",
+    author: "Thomas K.",
+    location: "Zurich",
+    stat: "98% adherence",
+    initials: "TK",
   },
 ];
 
-export default function SocialProof() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+function TestimonialCard({
+  testimonial,
+}: {
+  testimonial: (typeof testimonials)[number];
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const card = cardRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateY = ((x - centerX) / centerX) * 5;
+    const rotateX = ((centerY - y) / centerY) * 5;
+    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  }
+
+  function handleMouseLeave() {
+    const card = cardRef.current;
+    if (!card) return;
+    card.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg)";
+  }
 
   return (
-    <section ref={ref} className="relative py-32 overflow-hidden">
-      {/* Marquee band */}
-      <div className="border-y border-white/[0.04] py-6 overflow-hidden">
-        <div className="flex animate-marquee">
-          {brands.map((brand, i) => (
-            <span
-              key={i}
-              className="flex-shrink-0 mx-12 text-sm font-mono text-muted/20 uppercase tracking-[0.25em] whitespace-nowrap"
-            >
-              {brand}
-            </span>
-          ))}
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="glass rounded-2xl p-8 transition-transform duration-200 ease-out"
+      style={{ willChange: "transform" }}
+    >
+      <p className="text-foreground text-base leading-relaxed mb-6">
+        &ldquo;{testimonial.quote}&rdquo;
+      </p>
+
+      <div className="flex items-center gap-4">
+        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-volt to-teal flex items-center justify-center shrink-0">
+          <span className="text-white font-bold text-sm">
+            {testimonial.initials}
+          </span>
         </div>
+
+        <div className="flex-1">
+          <p className="text-foreground font-bold text-sm">
+            {testimonial.author}
+          </p>
+          <p className="text-muted text-xs">{testimonial.location}</p>
+        </div>
+
+        <span className="bg-volt/10 text-volt font-mono text-xs px-3 py-1 rounded-full whitespace-nowrap">
+          {testimonial.stat}
+        </span>
       </div>
+    </div>
+  );
+}
 
-      {/* Testimonials */}
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 mt-24">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center text-xs font-mono text-muted/40 uppercase tracking-[0.25em] mb-16"
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
+};
+
+export default function SocialProof() {
+  const testimonialsRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(testimonialsRef, { once: true, amount: 0.2 });
+
+  return (
+    <section id="social-proof">
+      <div className="section-container">
+        {/* LOGO MARQUEE */}
+        <div className="relative overflow-hidden py-8">
+          {/* Left fade mask */}
+          <div className="absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-background to-transparent pointer-events-none" />
+          {/* Right fade mask */}
+          <div className="absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-background to-transparent pointer-events-none" />
+
+          <div className="animate-marquee flex w-max gap-16 items-center">
+            {[...LOGOS, ...LOGOS].map((logo, i) => (
+              <span
+                key={`${logo}-${i}`}
+                className="font-mono text-muted/40 text-lg uppercase tracking-widest whitespace-nowrap select-none"
+              >
+                {logo}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* TESTIMONIALS */}
+        <motion.div
+          ref={testimonialsRef}
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16"
         >
-          Ce que disent nos beta testeurs
-        </motion.p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.8,
-                delay: 0.15 + i * 0.15,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              whileHover={{
-                y: -8,
-                transition: { duration: 0.3, ease: "easeOut" },
-              }}
-              className="group relative p-7 rounded-2xl bg-surface/40 border border-white/[0.04] hover:border-volt/[0.15] transition-all duration-500 min-w-[280px]"
-              style={{
-                boxShadow: "0 4px 24px rgba(0,0,0,0.2)",
-              }}
-            >
-              {/* Hover glow */}
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ boxShadow: "0 8px 40px rgba(205,255,0,0.06), 0 0 0 1px rgba(205,255,0,0.08)" }}
-              />
-
-              {/* Stat badge */}
-              <div className="absolute top-6 right-6">
-                <span className="px-3 py-1 text-[10px] font-mono text-volt/70 bg-volt/[0.06] rounded-full border border-volt/[0.08]">
-                  {t.stat}
-                </span>
-              </div>
-
-              {/* Quote */}
-              <div className="text-volt/15 text-3xl font-display leading-none mb-4">
-                &ldquo;
-              </div>
-              <p className="text-sm text-foreground/55 leading-relaxed mb-10 font-body pr-16">
-                {t.text}
-              </p>
-
-              {/* Author */}
-              <div className="flex items-center gap-3 mt-auto">
-                <div className="w-10 h-10 rounded-full bg-surface-light border border-white/[0.05] flex items-center justify-center">
-                  <span className="text-xs font-display font-bold text-volt/80">
-                    {t.name.charAt(0)}
-                  </span>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-foreground/80 font-body">
-                    {t.name}
-                  </p>
-                  <p className="text-[11px] text-muted/50 font-body">
-                    {t.role}
-                  </p>
-                </div>
-              </div>
+          {testimonials.map((testimonial) => (
+            <motion.div key={testimonial.author} variants={cardVariants}>
+              <TestimonialCard testimonial={testimonial} />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,193 +1,195 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const gymFeatures = [
+const gymCards = [
   {
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#00FFB2"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+        <line x1="7" y1="10" x2="7" y2="14" />
+        <line x1="17" y1="10" x2="17" y2="14" />
+      </svg>
+    ),
     title: "Abonnement digital",
     description:
-      "Tes adherents souscrivent, renouvellent et gerent leur abonnement depuis l'app. Badge QR dans Apple Wallet.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="5" width="18" height="14" rx="3" stroke="#00FFB2" strokeWidth="1.2" opacity="0.4" />
-        <path d="M7 9h4M7 12h2" stroke="#00FFB2" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
-        <rect x="14" y="9" width="4" height="5" rx="1" stroke="#00FFB2" strokeWidth="1" opacity="0.3" />
-      </svg>
-    ),
+      "QR code et Apple Wallet pour un acces sans friction a votre salle.",
+    badge: "QR + Apple Wallet",
   },
   {
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#00FFB2"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="7" r="4" />
+        <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
+      </svg>
+    ),
     title: "Coach IA ou physique",
     description:
-      "Tes adherents choisissent entre le coach IA integre ou les coachs de ta salle avec reservation de seances.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <circle cx="8" cy="8" r="3" stroke="#00FFB2" strokeWidth="1.2" opacity="0.4" />
-        <circle cx="16" cy="8" r="3" stroke="#00FFB2" strokeWidth="1.2" opacity="0.4" />
-        <path d="M4 18c0-2.2 1.8-4 4-4s4 1.8 4 4M12 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#00FFB2" strokeWidth="1.2" opacity="0.6" strokeLinecap="round" />
-      </svg>
-    ),
+      "Offrez a vos membres un coach IA ou connectez vos coachs physiques.",
+    badge: null,
   },
   {
-    title: "Communaute & Defis",
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#00FFB2"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="9" cy="7" r="4" />
+        <circle cx="17" cy="7" r="4" />
+        <path d="M3 21a6 6 0 0 1 12 0" />
+        <path d="M15 21a6 6 0 0 1 6-6" />
+      </svg>
+    ),
+    title: "Communaute et Defis",
     description:
-      "Espace communautaire prive pour ta salle. Cree des defis semaine/mois. Tes adherents partagent avec ton branding.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z" stroke="#00FFB2" strokeWidth="1.2" opacity="0.4" fill="none" />
-        <circle cx="12" cy="13" r="2" fill="#00FFB2" opacity="0.5" />
-      </svg>
-    ),
+      "Creez des defis inter-membres et renforcez l'engagement communautaire.",
+    badge: null,
   },
   {
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#00FFB2"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <line x1="3" y1="9" x2="21" y2="9" />
+        <line x1="9" y1="3" x2="9" y2="21" />
+      </svg>
+    ),
     title: "Espace admin",
     description:
-      "Gere tes adherents, ta comptabilite, tes coachs et ta communication depuis un dashboard dedie.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="3" width="18" height="18" rx="3" stroke="#00FFB2" strokeWidth="1.2" opacity="0.3" />
-        <path d="M3 9h18M9 9v12" stroke="#00FFB2" strokeWidth="1.2" opacity="0.4" />
-        <circle cx="15" cy="15" r="2" fill="#00FFB2" opacity="0.5" />
-      </svg>
-    ),
+      "Tableau de bord complet pour suivre vos membres et vos performances.",
+    badge: null,
   },
 ];
 
-function GymCard({
-  feature,
-  index,
-  isInView,
-}: {
-  feature: (typeof gymFeatures)[0];
-  index: number;
-  isInView: boolean;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [rotate, setRotate] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const cx = rect.width / 2;
-      const cy = rect.height / 2;
-      setRotate({
-        x: ((y - cy) / cy) * -6,
-        y: ((x - cx) / cx) * 6,
-      });
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
     },
-    []
-  );
+  },
+};
 
-  const handleMouseLeave = useCallback(() => {
-    setRotate({ x: 0, y: 0 });
-  }, []);
-
-  return (
-    <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{
-        duration: 0.7,
-        delay: 0.2 + index * 0.1,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `perspective(800px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
-        transition: "transform 0.2s ease-out",
-      }}
-      className="group relative p-7 rounded-2xl bg-surface/50 border border-white/[0.04] hover:border-teal/[0.15] transition-all duration-500 min-h-[200px]"
-    >
-      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ boxShadow: "inset 0 0 30px rgba(0,255,178,0.03), 0 0 40px rgba(0,255,178,0.04)" }}
-      />
-      <div className="w-11 h-11 rounded-xl bg-teal/[0.06] border border-teal/[0.08] flex items-center justify-center mb-5 group-hover:bg-teal/[0.1] transition-colors duration-500">
-        {feature.icon}
-      </div>
-      <h3 className="font-display font-bold text-lg text-foreground mb-3">
-        {feature.title}
-      </h3>
-      <p className="text-sm text-muted/60 leading-relaxed font-body">
-        {feature.description}
-      </p>
-    </motion.div>
-  );
-}
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" as const },
+  },
+};
 
 export default function GymSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(gridRef, { once: true, amount: 0.15 });
 
   return (
-    <section id="gym" ref={ref} className="relative py-32 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-teal/[0.03] rounded-full blur-[200px] pointer-events-none" />
-
-      <div className="relative max-w-[1200px] mx-auto px-6 md:px-12">
+    <section id="salles-de-sport">
+      <div className="section-container">
         {/* Header */}
-        <div className="text-center mb-20">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="text-[11px] font-mono text-teal/50 uppercase tracking-[0.25em] mb-5"
+        <div className="text-center mb-8">
+          <h2
+            className="font-display text-4xl md:text-5xl font-bold"
+            style={{
+              background: "linear-gradient(135deg, #00FFB2 0%, #3B82F6 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
           >
-            Offre B2B
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-bold text-4xl md:text-5xl tracking-tight mb-6"
-          >
-            Athlit pour les{" "}
-            <span className="text-teal">salles de sport</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-muted/50 font-body max-w-xl mx-auto text-base"
-          >
-            Transforme ta salle en salle connectee. Tes adherents gerent tout
-            depuis l&apos;app.
-          </motion.p>
+            Athlit pour les salles de sport
+          </h2>
+          <p className="text-muted text-lg mt-4">
+            Une solution complete pour digitaliser votre salle.
+          </p>
         </div>
 
-        {/* 2x2 Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-20">
-          {gymFeatures.map((feature, i) => (
-            <GymCard key={feature.title} feature={feature} index={i} isInView={isInView} />
-          ))}
+        {/* Badge */}
+        <div className="flex justify-center mb-16">
+          <span className="font-mono text-xs bg-teal/10 text-teal px-4 py-1.5 rounded-full tracking-wider">
+            Suisse romande · Geneve &amp; Lausanne
+          </span>
         </div>
+
+        {/* Cards Grid */}
+        <motion.div
+          ref={gridRef}
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+          {gymCards.map((card) => (
+            <motion.div key={card.title} variants={cardVariants}>
+              <div className="bg-surface border border-surface-lighter rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:border-teal/30 hover:shadow-[0_0_20px_rgba(0,255,178,0.15),0_0_60px_rgba(0,255,178,0.05)]">
+                {/* Icon */}
+                <div className="w-12 h-12 rounded-full bg-teal/10 flex items-center justify-center">
+                  {card.icon}
+                </div>
+
+                {/* Title */}
+                <h3 className="font-display font-bold text-xl text-foreground mt-4">
+                  {card.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-muted text-sm mt-2 leading-relaxed">
+                  {card.description}
+                </p>
+
+                {/* Optional badge */}
+                {card.badge && (
+                  <span className="inline-block font-mono text-xs bg-teal/10 text-teal px-2 py-0.5 rounded mt-3">
+                    {card.badge}
+                  </span>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
 
         {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-center"
-        >
-          <p className="text-sm text-muted/40 font-body mb-6">
-            Vous etes une salle ?
-          </p>
-          <motion.a
-            href="mailto:hello@athlit.ch"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center px-10 py-4 bg-teal text-background font-semibold rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,255,178,0.25)] font-body text-[15px]"
-          >
+        <div className="flex justify-center mt-12">
+          <button className="border-2 border-teal text-teal hover:bg-teal hover:text-black font-display font-semibold px-8 py-3.5 rounded-xl transition-all duration-300">
             Contactez-nous
-          </motion.a>
-          <p className="text-xs text-muted/30 font-body mt-6">
-            Deploiement en Suisse romande &middot; Geneve &amp; Lausanne
-          </p>
-        </motion.div>
+          </button>
+        </div>
       </div>
     </section>
   );
