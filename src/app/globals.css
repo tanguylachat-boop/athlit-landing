@@ -195,6 +195,19 @@ body {
   to { transform: rotate(360deg); }
 }
 
+/* ═══ FIX SPACING ═══ */
+section {
+  position: relative;
+}
+
+/* Fix mobile padding */
+@media (max-width: 768px) {
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
 /* ═══ REDUCED MOTION ═══ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

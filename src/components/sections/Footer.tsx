@@ -37,15 +37,19 @@ function LinkedInIcon({ className }: { className?: string }) {
 }
 
 const productLinks = [
-  "Body Scan IA",
-  "Coach Adaptatif",
-  "Nutrition IA",
-  "Gamification",
-  "Marketplace",
-  "Tarifs",
+  { label: "Body Scan IA", href: "#features" },
+  { label: "Coach Adaptatif", href: "#features" },
+  { label: "Nutrition IA", href: "#features" },
+  { label: "Gamification", href: "#features" },
+  { label: "Marketplace", href: "#features" },
+  { label: "Tarifs", href: "#tarif" },
 ];
 
-const gymLinks = ["Solution Salles", "Dashboard Admin", "Contactez-nous"];
+const gymLinks = [
+  { label: "Solution Salles", href: "#b2b" },
+  { label: "Dashboard Admin", href: "#b2b" },
+  { label: "Contactez-nous", href: "mailto:hello@athlit.app" },
+];
 
 export default function Footer() {
   return (
@@ -69,12 +73,12 @@ export default function Footer() {
           </span>
           <ul className="flex flex-col gap-2.5">
             {productLinks.map((link) => (
-              <li key={link}>
+              <li key={link.label}>
                 <a
-                  href="#"
+                  href={link.href}
                   className="text-[#6B6B8A] hover:text-[#F2F2FA] text-sm font-body transition-colors"
                 >
-                  {link}
+                  {link.label}
                 </a>
               </li>
             ))}
@@ -88,12 +92,12 @@ export default function Footer() {
           </span>
           <ul className="flex flex-col gap-2.5">
             {gymLinks.map((link) => (
-              <li key={link}>
+              <li key={link.label}>
                 <a
-                  href="#"
+                  href={link.href}
                   className="text-[#6B6B8A] hover:text-[#F2F2FA] text-sm font-body transition-colors"
                 >
-                  {link}
+                  {link.label}
                 </a>
               </li>
             ))}
