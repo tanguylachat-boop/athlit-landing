@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useInView, animate } from "framer-motion";
+import { motion, useInView, animate } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SplineScene } from "@/components/ui/splite";
 import { Card } from "@/components/ui/card";
@@ -37,223 +37,47 @@ function AnimatedCounter({
   );
 }
 
-/* ── Cinematic Intro Animation ── */
-function IntroSequence({ onComplete }: { onComplete: () => void }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+/* ── Video Splash ── */
+function VideoSplash({ onComplete }: { onComplete: () => void }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [fading, setFading] = useState(false);
+
+  const handleEnd = () => {
+    if (fading) return;
+    setFading(true);
+    setTimeout(onComplete, 600);
+  };
 
   useEffect(() => {
-    const timer = setTimeout(onComplete, 2800);
-    return () => clearTimeout(timer);
-  }, [onComplete]);
-
-  /* Particle system */
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const W = (canvas.width = window.innerWidth);
-    const H = (canvas.height = window.innerHeight);
-    const cx = W / 2;
-    const cy = H / 2;
-
-    const COLORS = [
-      "rgba(205,255,0,",
-      "rgba(0,255,178,",
-      "rgba(255,255,255,",
-    ];
-
-    const particles = Array.from({ length: 90 }, () => {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 2.2 + 0.4;
-      return {
-        x: cx + (Math.random() - 0.5) * 50,
-        y: cy + (Math.random() - 0.5) * 50,
-        vx: Math.cos(angle) * speed * 0.28,
-        vy: Math.sin(angle) * speed * 0.28 - Math.random() * 1.9,
-        size: Math.random() * 2.2 + 0.3,
-        alpha: Math.random() * 0.7 + 0.3,
-        decay: Math.random() * 0.006 + 0.0015,
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      };
-    });
-
-    let animId: number;
-    const draw = () => {
-      ctx.fillStyle = "rgba(4,4,10,0.18)";
-      ctx.fillRect(0, 0, W, H);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy -= 0.008;
-        p.alpha -= p.decay;
-        if (p.alpha <= 0) {
-          const a = Math.random() * Math.PI * 2;
-          const s = Math.random() * 2.2 + 0.4;
-          p.x = cx + (Math.random() - 0.5) * 60;
-          p.y = cy + (Math.random() - 0.5) * 60;
-          p.vx = Math.cos(a) * s * 0.28;
-          p.vy = Math.sin(a) * s * 0.28 - Math.random() * 1.9;
-          p.alpha = Math.random() * 0.7 + 0.3;
-        }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.color + p.alpha.toFixed(2) + ")";
-        ctx.fill();
-      }
-      animId = requestAnimationFrame(draw);
-    };
-    draw();
-    return () => cancelAnimationFrame(animId);
+    // Fallback: trigger after 4 s regardless of video playback
+    const fallback = setTimeout(handleEnd, 4000);
+    return () => clearTimeout(fallback);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#04040A] overflow-hidden"
-      exit={{ opacity: 0, scale: 1.04 }}
-      transition={{ duration: 0.5, ease: "easeIn" }}
+      className="fixed inset-0 z-50 bg-[#04040A] overflow-hidden"
+      animate={{ opacity: fading ? 0 : 1 }}
+      transition={{ duration: 0.6, ease: "easeInOut" }}
     >
-      {/* Canvas particles */}
-      <canvas
-        ref={canvasRef}
+      <video
+        ref={videoRef}
+        src="/athlit-intro.mp4"
+        autoPlay
+        muted
+        playsInline
+        onEnded={handleEnd}
         className="absolute inset-0 w-full h-full"
-        style={{ opacity: 0.7 }}
+        style={{ objectFit: "cover" }}
       />
-
-      {/* Central glow burst */}
-      <motion.div
-        className="absolute rounded-full pointer-events-none"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: [0, 2.8, 2], opacity: [0, 0.55, 0.18] }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-        style={{
-          width: 560,
-          height: 560,
-          background:
-            "radial-gradient(circle, rgba(205,255,0,0.22) 0%, rgba(205,255,0,0.05) 50%, transparent 70%)",
-          filter: "blur(55px)",
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 text-center px-8 select-none">
-        {/* Corner brackets */}
-        <motion.div
-          className="absolute pointer-events-none"
-          initial={{ opacity: 0, scale: 1.4 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3, duration: 0.55, ease: "easeOut" }}
-          style={{ inset: "-28px" }}
-        >
-          <div
-            className="absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-[#CDFF00]"
-            style={{ opacity: 0.75 }}
-          />
-          <div
-            className="absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-[#CDFF00]"
-            style={{ opacity: 0.75 }}
-          />
-          <div
-            className="absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-[#CDFF00]"
-            style={{ opacity: 0.75 }}
-          />
-          <div
-            className="absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-[#CDFF00]"
-            style={{ opacity: 0.75 }}
-          />
-        </motion.div>
-
-        {/* ATHLIT — letter by letter with lime glow + glitch */}
-        <div className="mb-3 flex justify-center">
-          <motion.div
-            className="flex"
-            animate={{
-              x: [0, 0, 0, -6, 8, -4, 5, -1, 0],
-              skewX: [0, 0, 0, -2, 2, -1, 0, 0],
-              filter: [
-                "brightness(1) saturate(1)",
-                "brightness(1) saturate(1)",
-                "brightness(1) saturate(1)",
-                "brightness(3) saturate(2)",
-                "brightness(1) saturate(1)",
-                "brightness(2.5) saturate(1.5)",
-                "brightness(1) saturate(1)",
-                "brightness(1) saturate(1)",
-              ],
-            }}
-            transition={{ delay: 1.05, duration: 0.38, ease: "linear" }}
-          >
-            {"ATHLIT".split("").map((letter, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 50, filter: "blur(10px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{
-                  delay: 0.1 + i * 0.085,
-                  duration: 0.44,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="font-display font-black text-[#CDFF00] inline-block"
-                style={{
-                  fontSize: "clamp(68px, 17vw, 195px)",
-                  lineHeight: 0.88,
-                  letterSpacing: "-0.04em",
-                  textShadow:
-                    "0 0 25px rgba(205,255,0,0.85), 0 0 60px rgba(205,255,0,0.45), 0 0 120px rgba(205,255,0,0.18)",
-                }}
-              >
-                {letter}
-              </motion.span>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Line */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ delay: 0.78, duration: 0.55, ease: "easeOut" }}
-          className="h-px mx-auto mb-4"
-          style={{
-            width: "clamp(100px, 25vw, 210px)",
-            transformOrigin: "left",
-            background:
-              "linear-gradient(90deg, #CDFF00, rgba(0,255,178,0.6), transparent)",
-          }}
-        />
-
-        {/* Tagline */}
-        <div className="overflow-hidden">
-          <motion.p
-            initial={{ y: 28, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 1.25, duration: 0.5, ease: "easeOut" }}
-            className="font-mono text-[#A8A8C0] uppercase tracking-[0.25em] text-xs md:text-sm"
-          >
-            Ton coach IA. Zéro compromis.
-          </motion.p>
-        </div>
-      </div>
-
-      {/* Scan line sweep */}
-      <motion.div
-        className="absolute left-0 right-0 h-px pointer-events-none"
-        initial={{ top: 0, opacity: 0 }}
-        animate={{ top: "100%", opacity: [0, 0.9, 0.9, 0] }}
-        transition={{ delay: 0.35, duration: 1.5, ease: "easeInOut" }}
+      {/* Subtle vignette for depth */}
+      <div
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(90deg, transparent 0%, rgba(205,255,0,0.95) 50%, transparent 100%)",
+            "radial-gradient(ellipse at center, transparent 50%, rgba(4,4,10,0.55) 100%)",
         }}
-      />
-
-      {/* Exit flash */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none bg-[#CDFF00]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: [0, 0, 0, 0.13, 0] }}
-        transition={{ duration: 3.2, times: [0, 0.64, 0.77, 0.84, 1] }}
       />
     </motion.div>
   );
@@ -279,12 +103,10 @@ export default function Hero() {
         }}
       />
 
-      {/* Cinematic intro */}
-      <AnimatePresence>
-        {!introComplete && (
-          <IntroSequence onComplete={() => setIntroComplete(true)} />
-        )}
-      </AnimatePresence>
+      {/* Video splash */}
+      {!introComplete && (
+        <VideoSplash onComplete={() => setIntroComplete(true)} />
+      )}
 
       {/* Hero content */}
       <motion.div
