@@ -79,14 +79,20 @@ export default function Features() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        {/* Mobile: horizontal scroll carousel — Desktop: 4-col grid */}
+        <div className="-mx-6 md:-mx-12 xl:mx-0">
+          <div
+            className="flex overflow-x-auto gap-4 pb-4 px-6 md:px-12 xl:overflow-visible xl:grid xl:grid-cols-4 xl:gap-5 xl:pb-0 xl:px-0 no-scrollbar"
+            style={{ scrollSnapType: "x mandatory" }}
+          >
           {features.map((feature, i) => (
             <motion.div
               key={feature.title}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="relative rounded-2xl border border-[#1E1E32] bg-[#0A0A14] p-6 overflow-hidden"
+              className="relative rounded-2xl border border-[#1E1E32] bg-[#0A0A14] p-6 overflow-hidden min-w-[280px] shrink-0 xl:min-w-0"
+              style={{ scrollSnapAlign: "start" }}
             >
               <GlowingEffect
                 spread={40}
@@ -109,6 +115,7 @@ export default function Features() {
               </div>
             </motion.div>
           ))}
+          </div>
         </div>
       </div>
     </section>
