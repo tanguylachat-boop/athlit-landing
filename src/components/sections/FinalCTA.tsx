@@ -35,9 +35,14 @@ export default function FinalCTA() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto"
           >
+            <label htmlFor="beta-email" className="sr-only">
+              Ton adresse email
+            </label>
             <input
+              id="beta-email"
               type="email"
               placeholder="ton@email.com"
+              autoComplete="email"
               className="w-full sm:flex-1 px-5 py-3.5 rounded-xl bg-[#0A0A14] border border-[#1E1E32] text-[#F2F2FA] text-sm font-body placeholder:text-[#6B6B8A] outline-none focus:border-[#CDFF00] transition-colors"
             />
             <LiquidButton size="xl" className="text-[#CDFF00] font-semibold font-body whitespace-nowrap">
