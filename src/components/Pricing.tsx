@@ -1,177 +1,219 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 
-const features = [
-  "Coach IA personnel 24/7",
-  "Body scan et calibration",
-  "Programmes sur mesure",
-  "Correction posture temps reel",
-  "Nutrition IA personnalisee",
+const advantages = [
+  "Coach IA disponible 24/7",
+  "Body Scan et analyse morphologique",
+  "Correction posture en temps reel",
+  "Programme d'entrainement adaptatif",
+  "Plan nutritionnel personnalise",
   "Suivi sommeil et recuperation",
-  "Defis et gamification",
+  "Acces a la marketplace",
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const checkVariants = {
-  hidden: { opacity: 0, scale: 0.5 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.3, ease: "easeOut" as const },
-  },
-};
-
 export default function Pricing() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
-
   return (
-    <section id="tarif" ref={sectionRef}>
+    <section id="tarif">
       <div className="section-container">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold gradient-text">
-            Tarif fondateur
-          </h2>
-          <p className="text-muted text-lg mt-4">
-            Un prix exclusif pour les premiers membres.
-          </p>
-        </div>
+        {/* Label */}
+        <p
+          className="font-mono text-center uppercase"
+          style={{
+            fontSize: "12px",
+            color: "#CDFF00",
+            letterSpacing: "0.15em",
+          }}
+        >
+          TARIF FONDATEURS
+        </p>
 
-        {/* Pricing Card */}
+        {/* Title */}
+        <h2
+          className="font-display text-center"
+          style={{
+            fontWeight: 800,
+            fontSize: "clamp(28px, 4vw, 40px)",
+            lineHeight: 1.2,
+            marginTop: "16px",
+          }}
+        >
+          <span style={{ color: "#F2F2FA" }}>Un prix.</span>{" "}
+          <span style={{ color: "#CDFF00" }}>Tout inclus.</span>
+        </h2>
+
+        {/* Card */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="max-w-lg mx-auto"
+          className="mx-auto mt-16 relative overflow-hidden"
+          style={{
+            maxWidth: "480px",
+            background: "#0A0A14",
+            border: "1px solid #1E1E32",
+            borderRadius: "28px",
+            padding: "48px 40px",
+          }}
         >
-          {/* Animated border wrapper */}
-          <div className="relative rounded-3xl p-[2px] overflow-hidden">
-            {/* Rotating gradient border */}
-            <div
-              className="absolute inset-[-50%] z-0"
+          {/* Subtle glow top right */}
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              top: "-60px",
+              right: "-60px",
+              width: "200px",
+              height: "200px",
+              borderRadius: "50%",
+              background: "rgba(205,255,0,0.04)",
+              filter: "blur(60px)",
+            }}
+          />
+
+          {/* Badge */}
+          <div className="flex justify-center">
+            <span
+              className="font-mono uppercase"
               style={{
-                background:
-                  "conic-gradient(from 0deg, #CDFF00, #00FFB2, #CDFF00, #00FFB2, #CDFF00)",
-                animation: "gradient-rotate 4s linear infinite",
+                background: "rgba(205,255,0,0.05)",
+                border: "1px solid rgba(205,255,0,0.15)",
+                borderRadius: "999px",
+                padding: "6px 16px",
+                fontSize: "11px",
+                color: "#CDFF00",
+                letterSpacing: "0.05em",
               }}
-            />
+            >
+              FOUNDERS BETA
+            </span>
+          </div>
 
-            {/* Card content */}
-            <div className="relative z-10 glass rounded-3xl p-8 md:p-10">
-              {/* Badge */}
-              <div className="text-center mb-8">
-                <span className="font-mono text-xs uppercase bg-volt/10 text-volt px-4 py-1.5 rounded-full tracking-wider inline-block">
-                  OFFRE FONDATEUR
-                </span>
-              </div>
-
-              {/* Price */}
-              <div className="text-center">
-                <div className="flex items-center justify-center gap-3 mb-1">
-                  <span className="text-muted/50 text-lg line-through font-body">
-                    19.90 CHF
-                  </span>
-                  <span className="bg-volt text-black font-mono font-bold text-xs rounded-full px-3 py-1">
-                    -50%
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-center gap-2">
-                  <span className="font-display text-5xl md:text-6xl font-extrabold text-foreground">
-                    9.90 CHF
-                  </span>
-                </div>
-                <span className="text-muted text-xl">/mois</span>
-              </div>
-
-              {/* Feature list */}
-              <motion.ul
-                className="mt-8 space-y-4"
-                variants={containerVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
+          {/* Price */}
+          <div className="text-center mt-8">
+            <div className="flex items-baseline justify-center gap-2">
+              <span
+                className="font-display"
+                style={{
+                  fontWeight: 800,
+                  fontSize: "56px",
+                  color: "#F2F2FA",
+                  lineHeight: 1,
+                }}
               >
-                {features.map((feature) => (
-                  <motion.li
-                    key={feature}
-                    variants={checkVariants}
-                    className="flex items-center gap-3"
-                  >
-                    <div className="w-6 h-6 rounded-full bg-volt/10 flex items-center justify-center shrink-0">
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="#CDFF00"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline
-                          points="4,12 10,18 20,6"
-                          className="animate-check"
-                        />
-                      </svg>
-                    </div>
-                    <span className="text-foreground text-sm font-body">
-                      {feature}
-                    </span>
-                  </motion.li>
-                ))}
-              </motion.ul>
+                9.90
+              </span>
+              <span
+                className="font-body"
+                style={{
+                  fontWeight: 400,
+                  fontSize: "18px",
+                  color: "#6B6B8A",
+                }}
+              >
+                CHF/mois
+              </span>
+            </div>
+            <p
+              style={{
+                fontSize: "14px",
+                color: "#6B6B8A",
+                textDecoration: "line-through",
+                marginTop: "8px",
+              }}
+            >
+              19.90 CHF
+            </p>
+            <p
+              className="font-body"
+              style={{
+                fontWeight: 400,
+                fontSize: "14px",
+                color: "#8E8EA0",
+                marginTop: "8px",
+              }}
+            >
+              Prix bloque a vie pour les fondateurs.
+            </p>
+          </div>
 
-              {/* CTA Button */}
-              <div className="mt-10">
-                <button
-                  className="relative w-full py-4 rounded-xl bg-volt text-black font-display font-bold text-lg tracking-wide transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+          {/* Advantages list */}
+          <div className="flex flex-col mt-8" style={{ gap: "12px" }}>
+            {advantages.map((item) => (
+              <div
+                key={item}
+                className="flex flex-row items-center"
+                style={{ gap: "12px" }}
+              >
+                <div
+                  className="flex items-center justify-center shrink-0"
                   style={{
-                    animation: "pulse-glow 2s ease-in-out infinite",
+                    width: "20px",
+                    height: "20px",
+                    borderRadius: "50%",
+                    background: "rgba(205,255,0,0.08)",
+                    border: "1px solid rgba(205,255,0,0.15)",
                   }}
                 >
-                  Rejoindre les fondateurs
-                </button>
-                <style jsx>{`
-                  @keyframes pulse-glow {
-                    0%,
-                    100% {
-                      box-shadow: 0 0 20px rgba(205, 255, 0, 0.3),
-                        0 0 40px rgba(205, 255, 0, 0.1);
-                    }
-                    50% {
-                      box-shadow: 0 0 30px rgba(205, 255, 0, 0.5),
-                        0 0 60px rgba(205, 255, 0, 0.2);
-                    }
-                  }
-                  button:hover {
-                    box-shadow: 0 0 40px rgba(205, 255, 0, 0.6),
-                      0 0 80px rgba(205, 255, 0, 0.25) !important;
-                  }
-                `}</style>
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#CDFF00"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="4,12 10,18 20,6" />
+                  </svg>
+                </div>
+                <span
+                  className="font-body"
+                  style={{
+                    fontWeight: 400,
+                    fontSize: "14px",
+                    color: "#D0D0E0",
+                  }}
+                >
+                  {item}
+                </span>
               </div>
-
-              {/* Counter */}
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 1.2 }}
-                className="font-mono text-sm text-muted mt-4 text-center"
-              >
-                <span className="text-volt font-semibold">73</span> places
-                restantes sur 100
-              </motion.p>
-            </div>
+            ))}
           </div>
+
+          {/* CTA Button */}
+          <motion.button
+            whileHover={{
+              scale: 1.02,
+              boxShadow: "0 0 50px rgba(205,255,0,0.35)",
+            }}
+            transition={{ duration: 0.2 }}
+            className="font-display mt-8 w-full text-center cursor-pointer"
+            style={{
+              background: "#CDFF00",
+              borderRadius: "16px",
+              padding: "18px",
+              fontWeight: 700,
+              fontSize: "16px",
+              color: "#04040A",
+              border: "none",
+              boxShadow: "0 0 30px rgba(205,255,0,0.2)",
+            }}
+          >
+            Rejoindre la Beta
+          </motion.button>
+
+          {/* Counter */}
+          <p
+            className="font-mono text-center mt-4"
+            style={{
+              fontSize: "12px",
+              color: "#6B6B8A",
+            }}
+          >
+            73 places restantes sur 200
+          </p>
         </motion.div>
       </div>
     </section>

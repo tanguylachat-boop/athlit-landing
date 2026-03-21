@@ -1,8 +1,5 @@
-"use client";
-
-import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
-import CursorGlow from "@/components/CursorGlow";
+import Hero from "@/components/Hero";
 import SocialProof from "@/components/SocialProof";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
@@ -11,8 +8,7 @@ import Pricing from "@/components/Pricing";
 import GymSection from "@/components/GymSection";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
-
-const Hero = dynamic(() => import("@/components/Hero"), { ssr: false });
+import CursorGlow from "@/components/CursorGlow";
 
 export default function Home() {
   return (

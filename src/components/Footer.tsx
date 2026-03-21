@@ -1,140 +1,53 @@
 "use client";
 
+import { Instagram, Music, Linkedin } from "lucide-react";
+
 const productLinks = [
-  { label: "Fonctionnalites", href: "#fonctionnalites" },
-  { label: "Nutrition", href: "#nutrition" },
-  { label: "Sommeil", href: "#sommeil" },
-  { label: "Marketplace", href: "#marketplace" },
+  { label: "Fonctionnalit\u00e9s", href: "#fonctionnalites" },
+  { label: "Nutrition", href: "#fonctionnalites" },
+  { label: "Sommeil", href: "#fonctionnalites" },
+  { label: "Marketplace", href: "#fonctionnalites" },
   { label: "Tarif", href: "#tarif" },
 ];
 
 const gymLinks = [
-  { label: "Offre B2B", href: "#salles-de-sport" },
-  { label: "Espace admin", href: "#admin" },
-  { label: "Contact", href: "#contact" },
+  { label: "Offre B2B", href: "#b2b" },
+  { label: "Espace admin", href: "#b2b" },
+  { label: "Contactez-nous", href: "mailto:hello@athlit.ch" },
 ];
 
-function IconInstagram() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <circle cx="12" cy="12" r="5" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function IconX() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 4l6.5 7.5M20 4l-6.5 7.5m0 0L20 20m-6.5-8.5L4 20" />
-    </svg>
-  );
-}
-
-function IconLinkedIn() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect x="2" y="9" width="4" height="12" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-function IconTikTok() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-    </svg>
-  );
-}
-
-const socialIcons = [
-  { icon: <IconInstagram />, label: "Instagram", href: "#" },
-  { icon: <IconX />, label: "X", href: "#" },
-  { icon: <IconLinkedIn />, label: "LinkedIn", href: "#" },
-  { icon: <IconTikTok />, label: "TikTok", href: "#" },
+const socials = [
+  { icon: Instagram, label: "Instagram", href: "#" },
+  { icon: Music, label: "TikTok", href: "#" },
+  { icon: Linkedin, label: "LinkedIn", href: "#" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-surface border-t border-surface-lighter">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-12 pt-20 pb-12">
-        {/* Three-column grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-          {/* Column 1 — Brand */}
+    <footer className="border-t border-[#1E1E32]">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+          {/* Brand */}
           <div>
-            <a
-              href="#"
-              className="font-display text-volt text-2xl font-bold tracking-wider"
-            >
-              ATHLIT
-            </a>
-            <p className="text-muted text-sm mt-3 font-body">
-              Ton coach personnel IA
+            <span className="font-display font-extrabold text-[18px] text-[#CDFF00]">
+              ATHLIT.
+            </span>
+            <p className="font-body text-[13px] text-[#6B6B8A] mt-3">
+              Ton corps. Pilot\u00e9 par l&apos;IA.
             </p>
-            <div className="flex items-center gap-4 mt-6">
-              {socialIcons.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="text-muted hover:text-foreground transition-colors duration-200"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
           </div>
 
-          {/* Column 2 — Produit */}
+          {/* Produit */}
           <div>
-            <h4 className="font-display text-foreground text-sm uppercase tracking-widest mb-4">
+            <h4 className="font-body font-semibold text-[13px] text-[#8E8EA0] uppercase tracking-[0.1em] mb-4">
               Produit
             </h4>
-            <ul>
+            <ul className="flex flex-col gap-2.5">
               {productLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-muted text-sm hover:text-foreground transition-colors duration-200 block mb-2.5 font-body"
+                    className="font-body text-[14px] text-[#6B6B8A] hover:text-[#D0D0E0] transition-colors duration-200"
                   >
                     {link.label}
                   </a>
@@ -143,17 +56,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3 — Salles de sport */}
+          {/* Salles de sport */}
           <div>
-            <h4 className="font-display text-foreground text-sm uppercase tracking-widest mb-4">
+            <h4 className="font-body font-semibold text-[13px] text-[#8E8EA0] uppercase tracking-[0.1em] mb-4">
               Salles de sport
             </h4>
-            <ul>
+            <ul className="flex flex-col gap-2.5">
               {gymLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-muted text-sm hover:text-foreground transition-colors duration-200 block mb-2.5 font-body"
+                    className="font-body text-[14px] text-[#6B6B8A] hover:text-[#D0D0E0] transition-colors duration-200"
                   >
                     {link.label}
                   </a>
@@ -161,27 +74,32 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          {/* R\u00e9seaux */}
+          <div>
+            <h4 className="font-body font-semibold text-[13px] text-[#8E8EA0] uppercase tracking-[0.1em] mb-4">
+              R\u00e9seaux
+            </h4>
+            <div className="flex gap-4">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  aria-label={s.label}
+                  className="text-[#6B6B8A] hover:text-[#CDFF00] transition-colors duration-200"
+                >
+                  <s.icon size={20} />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-surface-lighter flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-muted text-xs font-body">
+        {/* Copyright */}
+        <div className="mt-12 pt-6 border-t border-[#1E1E32]">
+          <p className="font-body text-[12px] text-[#333350]">
             &copy; 2026 Athlit &middot; Geneva, Switzerland
           </p>
-          <div className="flex items-center gap-6">
-            <a
-              href="#confidentialite"
-              className="text-muted text-xs hover:text-foreground transition-colors duration-200 font-body"
-            >
-              Confidentialite
-            </a>
-            <a
-              href="#conditions"
-              className="text-muted text-xs hover:text-foreground transition-colors duration-200 font-body"
-            >
-              Conditions
-            </a>
-          </div>
         </div>
       </div>
     </footer>

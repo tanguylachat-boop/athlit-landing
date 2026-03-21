@@ -1,194 +1,189 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
+import { CreditCard, Users, Trophy, LayoutDashboard } from "lucide-react";
+import clsx from "clsx";
 
-const gymCards = [
+const cards = [
   {
-    icon: (
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#00FFB2"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="3" width="7" height="7" rx="1" />
-        <rect x="3" y="14" width="7" height="7" rx="1" />
-        <rect x="14" y="14" width="7" height="7" rx="1" />
-        <line x1="7" y1="10" x2="7" y2="14" />
-        <line x1="17" y1="10" x2="17" y2="14" />
-      </svg>
-    ),
+    icon: CreditCard,
     title: "Abonnement digital",
     description:
-      "QR code et Apple Wallet pour un acces sans friction a votre salle.",
-    badge: "QR + Apple Wallet",
+      "Tes adherents souscrivent, renouvellent et gerent leur abonnement depuis l'app. Badge QR dans Apple Wallet pour scanner a l'entree.",
   },
   {
-    icon: (
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#00FFB2"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="7" r="4" />
-        <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
-      </svg>
-    ),
+    icon: Users,
     title: "Coach IA ou physique",
     description:
-      "Offrez a vos membres un coach IA ou connectez vos coachs physiques.",
-    badge: null,
+      "Tes adherents choisissent entre le coach IA integre ou les coachs de ta salle. Reservation de seances et messagerie integrees.",
   },
   {
-    icon: (
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#00FFB2"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="9" cy="7" r="4" />
-        <circle cx="17" cy="7" r="4" />
-        <path d="M3 21a6 6 0 0 1 12 0" />
-        <path d="M15 21a6 6 0 0 1 6-6" />
-      </svg>
-    ),
+    icon: Trophy,
     title: "Communaute et Defis",
     description:
-      "Creez des defis inter-membres et renforcez l'engagement communautaire.",
-    badge: null,
+      "Espace communautaire prive pour ta salle. Cree des defis semaine/mois avec classements. Tes adherents partagent avec ton branding.",
   },
   {
-    icon: (
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#00FFB2"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <line x1="3" y1="9" x2="21" y2="9" />
-        <line x1="9" y1="3" x2="9" y2="21" />
-      </svg>
-    ),
-    title: "Espace admin",
+    icon: LayoutDashboard,
+    title: "Espace admin complet",
     description:
-      "Tableau de bord complet pour suivre vos membres et vos performances.",
-    badge: null,
+      "Gere tes adherents, ta comptabilite, tes coachs et ta communication. Dashboard dedie avec analytics en temps reel.",
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" as const },
-  },
-};
-
 export default function GymSection() {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(gridRef, { once: true, amount: 0.15 });
-
   return (
-    <section id="salles-de-sport">
-      <div className="section-container">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h2
-            className="font-display text-4xl md:text-5xl font-bold"
-            style={{
-              background: "linear-gradient(135deg, #00FFB2 0%, #3B82F6 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            Athlit pour les salles de sport
-          </h2>
-          <p className="text-muted text-lg mt-4">
-            Une solution complete pour digitaliser votre salle.
-          </p>
-        </div>
-
-        {/* Badge */}
-        <div className="flex justify-center mb-16">
-          <span className="font-mono text-xs bg-teal/10 text-teal px-4 py-1.5 rounded-full tracking-wider">
-            Suisse romande · Geneve &amp; Lausanne
-          </span>
-        </div>
-
-        {/* Cards Grid */}
-        <motion.div
-          ref={gridRef}
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+    <section
+      id="salles-de-sport"
+      style={{ background: "#0A0A14" }}
+    >
+      <div
+        className={clsx(
+          "mx-auto max-w-[1200px]",
+          "px-5 py-20 md:px-12 md:py-32"
+        )}
+      >
+        {/* Label */}
+        <p
+          className="font-mono text-center"
+          style={{
+            fontSize: 12,
+            color: "#00FFB2",
+            letterSpacing: "0.15em",
+          }}
         >
-          {gymCards.map((card) => (
-            <motion.div key={card.title} variants={cardVariants}>
-              <div className="bg-surface border border-surface-lighter rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:border-teal/30 hover:shadow-[0_0_20px_rgba(0,255,178,0.15),0_0_60px_rgba(0,255,178,0.05)]">
-                {/* Icon */}
-                <div className="w-12 h-12 rounded-full bg-teal/10 flex items-center justify-center">
-                  {card.icon}
+          POUR LES PROFESSIONNELS
+        </p>
+
+        {/* Title */}
+        <h2
+          className="font-display text-center mt-4"
+          style={{
+            fontSize: "clamp(28px, 4vw, 44px)",
+            fontWeight: 800,
+            lineHeight: 1.15,
+          }}
+        >
+          <span style={{ color: "#F2F2FA" }}>Athlit pour les</span>{" "}
+          <span style={{ color: "#00FFB2" }}>salles de sport.</span>
+        </h2>
+
+        {/* Subtitle */}
+        <p
+          className="font-body mx-auto text-center mt-4"
+          style={{
+            fontSize: 17,
+            fontWeight: 400,
+            color: "#8E8EA0",
+            maxWidth: 560,
+          }}
+        >
+          Transforme ta salle en salle connectee. Tes adherents gerent tout
+          depuis l&apos;app.
+        </p>
+
+        {/* Cards grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-16">
+          {cards.map((card, index) => {
+            const Icon = card.icon;
+            return (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  ease: "easeOut",
+                  delay: index * 0.12,
+                }}
+                viewport={{ once: true, amount: 0.15 }}
+                className="group"
+                style={{
+                  background: "#10101C",
+                  border: "1px solid #1E1E32",
+                  borderRadius: 24,
+                  padding: 32,
+                  transition: "border-color 0.3s, transform 0.3s",
+                }}
+                whileHover={{
+                  borderColor: "rgba(0,255,178,0.2)",
+                  y: -4,
+                }}
+              >
+                {/* Icon container */}
+                <div
+                  className="flex items-center justify-center"
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 14,
+                    background: "rgba(0,255,178,0.08)",
+                    border: "1px solid rgba(0,255,178,0.15)",
+                  }}
+                >
+                  <Icon size={24} color="#00FFB2" strokeWidth={1.5} />
                 </div>
 
                 {/* Title */}
-                <h3 className="font-display font-bold text-xl text-foreground mt-4">
+                <h3
+                  className="font-display mt-5"
+                  style={{
+                    fontSize: 18,
+                    fontWeight: 700,
+                    color: "#F2F2FA",
+                  }}
+                >
                   {card.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-muted text-sm mt-2 leading-relaxed">
+                <p
+                  className="font-body mt-2"
+                  style={{
+                    fontSize: 14,
+                    fontWeight: 400,
+                    color: "#8E8EA0",
+                    lineHeight: 1.6,
+                  }}
+                >
                   {card.description}
                 </p>
-
-                {/* Optional badge */}
-                {card.badge && (
-                  <span className="inline-block font-mono text-xs bg-teal/10 text-teal px-2 py-0.5 rounded mt-3">
-                    {card.badge}
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              </motion.div>
+            );
+          })}
+        </div>
 
         {/* CTA */}
-        <div className="flex justify-center mt-12">
-          <button className="border-2 border-teal text-teal hover:bg-teal hover:text-black font-display font-semibold px-8 py-3.5 rounded-xl transition-all duration-300">
-            Contactez-nous
-          </button>
+        <div className="text-center mt-12">
+          <p
+            className="font-body"
+            style={{ fontSize: 16, fontWeight: 500, color: "#D0D0E0" }}
+          >
+            Vous etes une salle de sport ?
+          </p>
+
+          <a
+            href="mailto:hello@athlit.ch"
+            className="inline-block mt-4 font-display transition-colors duration-300 hover:bg-[rgba(0,255,178,0.08)]"
+            style={{
+              fontSize: 15,
+              fontWeight: 600,
+              color: "#00FFB2",
+              border: "1px solid #00FFB2",
+              borderRadius: 999,
+              padding: "16px 36px",
+              background: "transparent",
+            }}
+          >
+            Contactez-nous &rarr;
+          </a>
+
+          <p
+            className="font-mono mt-4"
+            style={{ fontSize: 12, color: "#6B6B8A" }}
+          >
+            Deploiement en Suisse romande &middot; Geneve et Lausanne
+          </p>
         </div>
       </div>
     </section>

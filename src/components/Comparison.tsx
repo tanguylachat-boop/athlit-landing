@@ -1,167 +1,102 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 
-type FeatureValue = "check" | "x" | "partial";
-
-interface Feature {
-  name: string;
-  athlit: FeatureValue;
-  apps: FeatureValue;
-  coach: FeatureValue;
-}
-
-const features: Feature[] = [
-  { name: "Body Scan IA", athlit: "check", apps: "x", coach: "x" },
-  { name: "Correction Posture", athlit: "check", apps: "x", coach: "check" },
-  { name: "Adaptation auto", athlit: "check", apps: "partial", coach: "x" },
-  { name: "Nutrition IA", athlit: "check", apps: "partial", coach: "check" },
-  { name: "Disponibilite 24/7", athlit: "check", apps: "check", coach: "x" },
-  { name: "Prix accessible", athlit: "check", apps: "check", coach: "x" },
+const rows = [
+  { label: "Body Scan IA", athlit: true, apps: false, coach: false },
+  { label: "Correction Posture", athlit: true, apps: false, coach: true },
+  { label: "Adaptation auto", athlit: true, apps: false, coach: false },
+  { label: "Nutrition IA", athlit: true, apps: true, coach: false },
+  { label: "Disponibilit\u00e9 24/7", athlit: true, apps: true, coach: false },
+  { label: "Prix accessible", athlit: true, apps: true, coach: false },
 ];
 
 function CheckIcon() {
   return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="inline-block"
-    >
-      <path
-        d="M5 13l4 4L19 7"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="text-volt animate-check"
-      />
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="12" fill="#CDFF00" />
+      <path d="M7 12.5l3 3 7-7" stroke="#04040A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function XIcon() {
   return (
-    <span className="text-red font-mono text-lg font-bold leading-none">
-      —
-    </span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="12" fill="#1E1E32" />
+      <path d="M8 8l8 8M16 8l-8 8" stroke="#6B6B8A" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   );
 }
 
-function PartialIcon() {
+function Cell({ value, rowIdx, colIdx }: { value: boolean; rowIdx: number; colIdx: number }) {
   return (
-    <span className="text-amber font-mono text-xl font-bold leading-none">
-      ~
-    </span>
+    <motion.div
+      initial={{ scale: 0 }}
+      whileInView={{ scale: 1 }}
+      viewport={{ once: true }}
+      transition={{
+        type: "spring",
+        stiffness: 300,
+        damping: 20,
+        delay: rowIdx * 0.1 + colIdx * 0.05,
+      }}
+      className="flex justify-center"
+    >
+      {value ? <CheckIcon /> : <XIcon />}
+    </motion.div>
   );
-}
-
-function ValueCell({ value }: { value: FeatureValue }) {
-  switch (value) {
-    case "check":
-      return <CheckIcon />;
-    case "x":
-      return <XIcon />;
-    case "partial":
-      return <PartialIcon />;
-  }
 }
 
 export default function Comparison() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const tableRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(tableRef, { once: true, amount: 0.15 });
-
   return (
-    <section id="comparaison" ref={sectionRef}>
-      <div className="section-container">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl gradient-text mb-4">
-            Pourquoi Athlit
-          </h2>
-          <p className="text-muted text-lg">Compare par toi-meme.</p>
-        </div>
+    <section className="section-container">
+      <p className="font-mono text-[12px] text-[#CDFF00] tracking-[0.15em] text-center">
+        COMPARAISON
+      </p>
+      <h2
+        className="font-display font-extrabold text-center mt-4"
+        style={{ fontSize: "clamp(28px, 4vw, 40px)" }}
+      >
+        <span className="text-[#F2F2FA]">Athlit vs </span>
+        <span className="text-[#CDFF00]">le reste</span>
+      </h2>
 
-        {/* Table container */}
-        <div ref={tableRef} className="overflow-x-auto -mx-5 px-5 md:mx-0 md:px-0">
-          <div className="glass rounded-2xl overflow-hidden min-w-[560px]">
-            {/* Header row */}
-            <div className="grid grid-cols-4 gap-0">
-              {/* Feature label header */}
-              <div className="p-4 md:p-6" />
-
-              {/* Athlit header — highlighted */}
-              <div className="p-4 md:p-6 bg-volt/10 text-center relative">
-                <span className="font-display font-bold text-volt text-sm md:text-base">
-                  Athlit
-                </span>
-                {/* Subtle glow behind */}
-                <div className="absolute inset-0 bg-volt/5 blur-xl pointer-events-none" />
-              </div>
-
-              {/* Apps header */}
-              <div className="p-4 md:p-6 text-center">
-                <span className="font-display text-muted text-sm md:text-base">
-                  Apps classiques
-                </span>
-              </div>
-
-              {/* Coach header */}
-              <div className="p-4 md:p-6 text-center">
-                <span className="font-display text-muted text-sm md:text-base">
-                  Coach humain
-                </span>
-              </div>
-            </div>
-
-            {/* Feature rows */}
-            {features.map((feature, index) => (
-              <motion.div
-                key={feature.name}
-                className="grid grid-cols-4 gap-0 border-t border-white/[0.04] transition-colors duration-200 hover:bg-surface-light"
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  duration: 0.45,
-                  ease: "easeOut",
-                  delay: index * 0.1,
-                }}
-              >
-                {/* Feature name */}
-                <div className="p-4 md:p-6 flex items-center">
-                  <span className="font-body text-foreground font-medium text-sm md:text-base">
-                    {feature.name}
-                  </span>
-                </div>
-
-                {/* Athlit value — highlighted column */}
-                <div className="p-4 md:p-6 flex items-center justify-center bg-volt/[0.03]">
-                  <ValueCell value={feature.athlit} />
-                </div>
-
-                {/* Apps value */}
-                <div className="p-4 md:p-6 flex items-center justify-center">
-                  <ValueCell value={feature.apps} />
-                </div>
-
-                {/* Coach value */}
-                <div className="p-4 md:p-6 flex items-center justify-center">
-                  <ValueCell value={feature.coach} />
-                </div>
-              </motion.div>
+      <div className="mt-16 max-w-[800px] mx-auto overflow-x-auto">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr>
+              <th className="text-left py-4 px-4 w-[40%]" />
+              <th className="py-4 px-4 font-display font-bold text-[15px] text-[#CDFF00] bg-[rgba(205,255,0,0.03)] rounded-t-lg">
+                Athlit
+              </th>
+              <th className="py-4 px-4 font-display font-bold text-[15px] text-[#8E8EA0]">
+                Apps classiques
+              </th>
+              <th className="py-4 px-4 font-display font-bold text-[15px] text-[#8E8EA0]">
+                Coach humain
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, ri) => (
+              <tr key={row.label} className="border-b border-[#1E1E32]">
+                <td className="py-[18px] px-4 font-body font-medium text-[14px] text-[#D0D0E0]">
+                  {row.label}
+                </td>
+                <td className="py-[18px] px-4 bg-[rgba(205,255,0,0.03)]">
+                  <Cell value={row.athlit} rowIdx={ri} colIdx={0} />
+                </td>
+                <td className="py-[18px] px-4">
+                  <Cell value={row.apps} rowIdx={ri} colIdx={1} />
+                </td>
+                <td className="py-[18px] px-4">
+                  <Cell value={row.coach} rowIdx={ri} colIdx={2} />
+                </td>
+              </tr>
             ))}
-
-            {/* Price footer */}
-            <div className="border-t border-white/[0.04] py-5 text-center">
-              <span className="text-volt font-display font-bold text-sm md:text-base">
-                A partir de 9.90 CHF/mois
-              </span>
-            </div>
-          </div>
-        </div>
+          </tbody>
+        </table>
       </div>
     </section>
   );

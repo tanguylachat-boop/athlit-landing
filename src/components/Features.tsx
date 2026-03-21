@@ -1,240 +1,182 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useCallback, type MouseEvent } from "react";
+import { motion } from "framer-motion";
+import {
+  Scan,
+  Eye,
+  Brain,
+  Apple,
+  Trophy,
+  Target,
+  Moon,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 
-const features = [
+interface Feature {
+  category: string;
+  title: string;
+  description: string;
+  accent: string;
+  Icon: LucideIcon;
+}
+
+const features: Feature[] = [
   {
+    category: "VISION",
     title: "Body Scan IA",
-    color: "#A855F7",
-    pill: "ANALYSE",
+    accent: "#00FFB2",
+    Icon: Scan,
     description:
-      "Analyse complete de ta morphologie et de tes capacites en quelques secondes.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A855F7" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="4" />
-        <line x1="12" y1="1" x2="12" y2="3" />
-        <line x1="12" y1="21" x2="12" y2="23" />
-        <line x1="1" y1="12" x2="3" y2="12" />
-        <line x1="21" y1="12" x2="23" y2="12" />
-      </svg>
-    ),
+      "Analyse morphologique compl\u00e8te en 30 secondes. D\u00e9tection des d\u00e9s\u00e9quilibres, points faibles et potentiel de progression.",
   },
   {
+    category: "TEMPS R\u00c9EL",
     title: "Correction Posture",
-    color: "#3B82F6",
-    pill: "TEMPS REEL",
+    accent: "#4DA6FF",
+    Icon: Eye,
     description:
-      "Detection et correction de ta posture pendant chaque exercice.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="12" y1="2" x2="12" y2="22" />
-        <polyline points="4,8 12,2 20,8" />
-        <line x1="4" y1="14" x2="20" y2="14" />
-      </svg>
-    ),
+      "Vision par ordinateur en temps r\u00e9el. Chaque r\u00e9p\u00e9tition est analys\u00e9e et corrig\u00e9e instantan\u00e9ment.",
   },
   {
+    category: "ADAPTATIF",
     title: "Coach Adaptatif",
-    color: "#CDFF00",
-    pill: "IA",
+    accent: "#CDFF00",
+    Icon: Brain,
     description:
-      "Un programme qui evolue avec toi, seance apres seance.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CDFF00" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="12,2 15,9 22,9 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9 9,9" />
-      </svg>
-    ),
+      "L\u2019IA ajuste charge, volume et intensit\u00e9 en fonction de ta fatigue, ton sommeil et ta progression.",
   },
   {
+    category: "QUOTIDIEN",
     title: "Nutrition IA",
-    color: "#CDFF00",
-    pill: "NUTRITION",
+    accent: "#CDFF00",
+    Icon: Apple,
     description:
-      "Plans nutritionnels personnalises selon tes objectifs et preferences.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CDFF00" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="12" y1="6" x2="12" y2="12" />
-        <line x1="12" y1="12" x2="16" y2="16" />
-      </svg>
-    ),
+      "Plan nutritionnel g\u00e9n\u00e9r\u00e9 selon tes objectifs, pr\u00e9f\u00e9rences et m\u00e9tabolisme. Ajust\u00e9 quotidiennement.",
   },
   {
+    category: "SOCIAL",
     title: "Gamification",
-    color: "#FF3B5C",
-    pill: "MOTIVATION",
+    accent: "#FF4466",
+    Icon: Trophy,
     description:
-      "Defis, streaks et recompenses pour rester motive au quotidien.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF3B5C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-      </svg>
-    ),
+      "Syst\u00e8me de niveaux, d\u00e9fis hebdomadaires et classements. Transforme chaque s\u00e9ance en progression tangible.",
   },
   {
+    category: "INSTANTAN\u00c9",
     title: "Calibration J0",
-    color: "#A855F7",
-    pill: "ONBOARDING",
+    accent: "#00FFB2",
+    Icon: Target,
     description:
-      "Evaluation complete des le premier jour pour un programme sur mesure.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A855F7" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <line x1="8" y1="12" x2="16" y2="12" />
-        <line x1="12" y1="8" x2="12" y2="16" />
-      </svg>
-    ),
+      "D\u00e8s la premi\u00e8re session, l\u2019IA construit ton profil complet. Pas de questionnaire. Que de la donn\u00e9e r\u00e9elle.",
   },
   {
+    category: "R\u00c9CUP\u00c9RATION",
     title: "Suivi Sommeil",
-    color: "#3B82F6",
-    pill: "RECOVERY",
+    accent: "#4DA6FF",
+    Icon: Moon,
     description:
-      "Analyse de ton sommeil pour optimiser ta recuperation.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
-    ),
+      "Analyse ton sommeil et ta HRV. Le coach adapte ton programme selon ta r\u00e9cup\u00e9ration r\u00e9elle. Connect\u00e9 \u00e0 Apple Health.",
   },
   {
-    title: "Marketplace",
-    color: "#F59E0B",
-    pill: "MARKETPLACE",
+    category: "MARKETPLACE",
+    title: "Boutique",
+    accent: "#FFB800",
+    Icon: ShoppingBag,
     description:
-      "Acces a du contenu premium et des programmes specialises.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="7" width="20" height="14" rx="2" />
-        <polyline points="6,7 12,2 18,7" />
-        <line x1="12" y1="11" x2="12" y2="17" />
-        <line x1="9" y1="14" x2="15" y2="14" />
-      </svg>
-    ),
+      "V\u00eatements, accessoires et compl\u00e9ments s\u00e9lectionn\u00e9s par ton coach IA selon tes objectifs.",
   },
 ];
 
-function FeatureCard({
-  feature,
-}: {
-  feature: (typeof features)[number];
-}) {
+function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [transform, setTransform] = useState("perspective(800px) rotateX(0deg) rotateY(0deg)");
+  const [hovered, setHovered] = useState(false);
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const card = cardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateY = ((x - centerX) / centerX) * 3;
-    const rotateX = ((centerY - y) / centerY) * 3;
-    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  }
+  const handleMouseMove = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      if (!cardRef.current) return;
+      const rect = cardRef.current.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      setTransform(`perspective(800px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg)`);
+    },
+    []
+  );
 
-  function handleMouseLeave() {
-    const card = cardRef.current;
-    if (!card) return;
-    card.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg)";
-    card.style.borderColor = "";
-  }
+  const handleMouseLeave = useCallback(() => {
+    setTransform("perspective(800px) rotateX(0deg) rotateY(0deg)");
+    setHovered(false);
+  }, []);
 
   return (
-    <div
+    <motion.div
       ref={cardRef}
-      onMouseMove={(e) => {
-        handleMouseMove(e);
-        e.currentTarget.style.borderColor = `${feature.color}4D`;
-      }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className="bg-surface border border-surface-lighter rounded-2xl p-6 transition-all duration-200 ease-out"
-      style={{ willChange: "transform" }}
+      className="bg-[#0A0A14] rounded-[20px] p-7 min-h-[240px] relative overflow-hidden"
+      style={{
+        border: `1px solid ${hovered ? feature.accent + "4D" : "#1E1E32"}`,
+        transform,
+        transition: "transform 0.1s ease, border-color 0.3s ease",
+      }}
     >
-      {/* Icon */}
-      <div
-        className="w-12 h-12 rounded-full flex items-center justify-center mb-4"
-        style={{ backgroundColor: `${feature.color}1A` }}
-      >
-        {feature.icon}
-      </div>
-
       {/* Category pill */}
       <span
-        className="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full inline-block"
-        style={{
-          backgroundColor: `${feature.color}1A`,
-          color: feature.color,
-        }}
+        className="font-mono text-[10px] uppercase tracking-[0.1em] font-medium"
+        style={{ color: feature.accent }}
       >
-        {feature.pill}
+        {feature.category}
       </span>
 
+      {/* Icon */}
+      <div
+        className="w-11 h-11 rounded-[14px] flex items-center justify-center mt-4 mb-5"
+        style={{
+          background: feature.accent + "1A",
+          border: `1px solid ${feature.accent}33`,
+        }}
+      >
+        <feature.Icon size={22} style={{ color: feature.accent }} />
+      </div>
+
       {/* Title */}
-      <h3 className="font-display font-bold text-lg text-foreground mt-3">
+      <h3 className="font-display font-bold text-[17px] text-[#F2F2FA] mb-2">
         {feature.title}
       </h3>
 
       {/* Description */}
-      <p className="text-muted text-sm mt-2 leading-relaxed">
+      <p className="font-body text-[13px] text-[#8E8EA0] leading-[1.6]">
         {feature.description}
       </p>
-    </div>
+    </motion.div>
   );
 }
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" as const },
-  },
-};
-
 export default function Features() {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(gridRef, { once: true, amount: 0.1 });
-
   return (
-    <section id="fonctionnalites">
-      <div className="section-container">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="gradient-text font-display text-4xl md:text-5xl font-bold">
-            Tout ce qu&apos;il te faut
-          </h2>
-          <p className="text-muted text-lg mt-4">
-            Un ecosysteme complet pour transformer ton entrainement.
-          </p>
-        </div>
+    <section id="fonctionnalites" className="section-container">
+      <p className="font-mono text-[12px] text-[#CDFF00] tracking-[0.15em] text-center">
+        FONCTIONNALIT\u00c9S
+      </p>
+      <h2
+        className="font-display font-extrabold text-center mt-4"
+        style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
+      >
+        <span className="text-[#F2F2FA]">Huit modules. </span>
+        <span className="text-[#CDFF00]">Un seul coach.</span>
+      </h2>
 
-        {/* Feature Grid */}
-        <motion.div
-          ref={gridRef}
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          {features.map((feature) => (
-            <motion.div key={feature.title} variants={cardVariants}>
-              <FeatureCard feature={feature} />
-            </motion.div>
-          ))}
-        </motion.div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16">
+        {features.map((feature, i) => (
+          <FeatureCard key={feature.title} feature={feature} index={i} />
+        ))}
       </div>
     </section>
   );

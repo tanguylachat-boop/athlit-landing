@@ -1,78 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { motion, useMotionValue } from "framer-motion";
 
 export default function CursorGlow() {
-  const glowRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const x = useMotionValue(-200);
+  const y = useMotionValue(-200);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    // Detect touch devices — hide on mobile / touch
-    const isTouchDevice =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    const isNarrow = window.innerWidth < 768;
-
-    if (isTouchDevice || isNarrow) return;
-
-    setVisible(true);
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let rafId: number;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-
-    const animate = () => {
-      // Lerp for smooth, organic lag
-      const ease = 0.12;
-      currentX += (mouseX - currentX) * ease;
-      currentY += (mouseY - currentY) * ease;
-
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${currentX - 150}px, ${currentY - 150}px, 0)`;
-      }
-
-      rafId = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    rafId = requestAnimationFrame(animate);
-
-    // Re-check on resize
-    const handleResize = () => {
-      if (window.innerWidth < 768) {
-        setVisible(false);
-      } else {
-        setVisible(true);
-      }
-    };
-    window.addEventListener("resize", handleResize, { passive: true });
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(rafId);
-    };
+    const checkDesktop = () => setIsDesktop(window.innerWidth >= 768);
+    checkDesktop();
+    window.addEventListener("resize", checkDesktop);
+    return () => window.removeEventListener("resize", checkDesktop);
   }, []);
 
-  if (!visible) return null;
+  useEffect(() => {
+    if (!isDesktop) return;
+    const handleMouse = (e: MouseEvent) => {
+      x.set(e.clientX - 150);
+      y.set(e.clientY - 150);
+    };
+    window.addEventListener("mousemove", handleMouse);
+    return () => window.removeEventListener("mousemove", handleMouse);
+  }, [isDesktop, x, y]);
+
+  if (!isDesktop) return null;
 
   return (
-    <div
-      ref={glowRef}
-      className="fixed top-0 left-0 pointer-events-none z-30"
+    <motion.div
+      className="fixed top-0 left-0 pointer-events-none z-50"
       style={{
+        x,
+        y,
         width: 300,
         height: 300,
-        background:
-          "radial-gradient(circle, rgba(205,255,0,0.06) 0%, transparent 70%)",
+        borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(205,255,0,0.04), transparent 70%)",
         filter: "blur(40px)",
-        willChange: "transform",
       }}
     />
   );
