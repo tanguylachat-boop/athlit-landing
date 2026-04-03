@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabase } from "@/lib/supabase";
+import { getServiceClient } from "@/lib/supabase";
 
 export async function GET(req: NextRequest) {
-  const supabase = getSupabase();
   const code = req.nextUrl.searchParams.get("code");
 
   if (!code) {
     return NextResponse.json({ error: "Missing referral code" }, { status: 400 });
+  }
+
+  let supabase;
+  try {
+    supabase = getServiceClient();
+  } catch (e) {
+    return NextResponse.json(
+      { error: "Server config error", detail: String(e) },
+      { status: 500 }
+    );
   }
 
   // Get user data
@@ -17,7 +26,10 @@ export async function GET(req: NextRequest) {
     .single();
 
   if (error || !user) {
-    return NextResponse.json({ error: "User not found" }, { status: 404 });
+    return NextResponse.json(
+      { error: "User not found", code, detail: error?.message },
+      { status: 404 }
+    );
   }
 
   // Get total waitlist size
