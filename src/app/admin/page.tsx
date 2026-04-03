@@ -5,9 +5,30 @@ import { useState } from "react";
 interface WaitlistEntry {
   id: string;
   email: string;
+  referral_code: string;
+  referred_by: string | null;
+  queue_position: number;
+  referral_count: number;
+  tier: string;
+  language: string;
+  source: string | null;
   created_at: string;
-  source?: string;
 }
+
+interface WaitlistStats {
+  total_signups: number;
+  today_signups: number;
+  referral_signups: number;
+  viral_coefficient: number;
+  tier_breakdown: Record<string, number>;
+}
+
+const TIER_COLORS: Record<string, string> = {
+  waiting: "#6B6B8A",
+  early_access: "#CDFF00",
+  founders: "#00FFB2",
+  vip: "#A855F7",
+};
 
 export default function AdminPage() {
   const [password, setPassword] = useState("");
@@ -15,6 +36,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [entries, setEntries] = useState<WaitlistEntry[]>([]);
+  const [stats, setStats] = useState<WaitlistStats | null>(null);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -34,8 +56,9 @@ export default function AdminPage() {
         return;
       }
 
-      const { entries: data } = await res.json();
-      setEntries(data);
+      const data = await res.json();
+      setEntries(data.entries);
+      setStats(data.stats);
       setAuthenticated(true);
     } catch {
       setError("Erreur réseau.");
@@ -159,7 +182,7 @@ export default function AdminPage() {
         padding: "40px 24px",
       }}
     >
-      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         {/* Header */}
         <div
           style={{
@@ -187,22 +210,37 @@ export default function AdminPage() {
             fontSize: 28,
             fontWeight: 800,
             fontFamily: "var(--font-space-grotesk)",
-            marginBottom: 6,
+            marginBottom: 24,
           }}
         >
-          Waitlist
+          Waitlist Dashboard
         </h1>
-        <p
-          style={{
-            color: "#CDFF00",
-            fontFamily: "var(--font-space-grotesk)",
-            fontWeight: 700,
-            fontSize: 16,
-            marginBottom: 28,
-          }}
-        >
-          {entries.length} inscrit{entries.length !== 1 ? "s" : ""}
-        </p>
+
+        {/* Stats cards */}
+        {stats && (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: 16,
+              marginBottom: 32,
+            }}
+          >
+            <StatCard label="Total inscrits" value={stats.total_signups} color="#CDFF00" />
+            <StatCard label="Aujourd'hui" value={stats.today_signups} color="#00FFB2" />
+            <StatCard label="Via referral" value={stats.referral_signups} color="#3B82F6" />
+            <StatCard label="Coeff. viral" value={stats.viral_coefficient} color="#A855F7" />
+            {stats.tier_breakdown &&
+              Object.entries(stats.tier_breakdown).map(([tier, count]) => (
+                <StatCard
+                  key={tier}
+                  label={tier.replace("_", " ")}
+                  value={count}
+                  color={TIER_COLORS[tier] || "#6B6B8A"}
+                />
+              ))}
+          </div>
+        )}
 
         {/* Table */}
         <div
@@ -222,55 +260,33 @@ export default function AdminPage() {
             >
               <thead>
                 <tr style={{ background: "#0A0A14" }}>
-                  <th
-                    style={{
-                      textAlign: "left",
-                      padding: "14px 20px",
-                      color: "#6B6B8A",
-                      fontSize: 12,
-                      fontWeight: 600,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      borderBottom: "1px solid #1E1E32",
-                    }}
-                  >
-                    Email
-                  </th>
-                  <th
-                    style={{
-                      textAlign: "left",
-                      padding: "14px 20px",
-                      color: "#6B6B8A",
-                      fontSize: 12,
-                      fontWeight: 600,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      borderBottom: "1px solid #1E1E32",
-                    }}
-                  >
-                    Date d&apos;inscription
-                  </th>
-                  <th
-                    style={{
-                      textAlign: "left",
-                      padding: "14px 20px",
-                      color: "#6B6B8A",
-                      fontSize: 12,
-                      fontWeight: 600,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      borderBottom: "1px solid #1E1E32",
-                    }}
-                  >
-                    Source
-                  </th>
+                  {["#", "Email", "Referral Code", "Referrals", "Tier", "Source", "Date"].map(
+                    (h) => (
+                      <th
+                        key={h}
+                        style={{
+                          textAlign: "left",
+                          padding: "14px 16px",
+                          color: "#6B6B8A",
+                          fontSize: 11,
+                          fontWeight: 600,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          borderBottom: "1px solid #1E1E32",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {h}
+                      </th>
+                    )
+                  )}
                 </tr>
               </thead>
               <tbody>
                 {entries.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={3}
+                      colSpan={7}
                       style={{
                         textAlign: "center",
                         padding: "40px 20px",
@@ -295,19 +311,80 @@ export default function AdminPage() {
                     >
                       <td
                         style={{
-                          padding: "14px 20px",
+                          padding: "12px 16px",
+                          color: "#8E8EA0",
+                          fontSize: 13,
+                          fontFamily: "var(--font-ibm-plex-mono)",
+                        }}
+                      >
+                        {entry.queue_position}
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 16px",
                           color: "#F2F2FA",
-                          fontSize: 14,
+                          fontSize: 13,
                         }}
                       >
                         {entry.email}
                       </td>
                       <td
                         style={{
-                          padding: "14px 20px",
+                          padding: "12px 16px",
                           color: "#8E8EA0",
-                          fontSize: 14,
+                          fontSize: 12,
                           fontFamily: "var(--font-ibm-plex-mono)",
+                        }}
+                      >
+                        {entry.referral_code}
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 16px",
+                          color:
+                            entry.referral_count > 0 ? "#CDFF00" : "#6B6B8A",
+                          fontSize: 13,
+                          fontWeight: entry.referral_count > 0 ? 700 : 400,
+                          fontFamily: "var(--font-ibm-plex-mono)",
+                        }}
+                      >
+                        {entry.referral_count}
+                      </td>
+                      <td style={{ padding: "12px 16px" }}>
+                        <span
+                          style={{
+                            display: "inline-block",
+                            padding: "2px 10px",
+                            borderRadius: 20,
+                            fontSize: 11,
+                            fontWeight: 600,
+                            fontFamily: "var(--font-ibm-plex-mono)",
+                            color: TIER_COLORS[entry.tier] || "#6B6B8A",
+                            background: `${TIER_COLORS[entry.tier] || "#6B6B8A"}15`,
+                            border: `1px solid ${TIER_COLORS[entry.tier] || "#6B6B8A"}30`,
+                            letterSpacing: "0.05em",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {entry.tier.replace("_", " ")}
+                        </span>
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 16px",
+                          color: "#6B6B8A",
+                          fontSize: 12,
+                        }}
+                      >
+                        {entry.source || "—"}
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 16px",
+                          color: "#8E8EA0",
+                          fontSize: 12,
+                          fontFamily: "var(--font-ibm-plex-mono)",
+                          whiteSpace: "nowrap",
                         }}
                       >
                         {new Date(entry.created_at).toLocaleString("fr-CH", {
@@ -318,17 +395,6 @@ export default function AdminPage() {
                           minute: "2-digit",
                         })}
                       </td>
-                      <td
-                        style={{
-                          padding: "14px 20px",
-                          color: "#6B6B8A",
-                          fontSize: 13,
-                        }}
-                      >
-                        {entry.source || (
-                          <span style={{ color: "#3A3A54" }}>—</span>
-                        )}
-                      </td>
                     </tr>
                   ))
                 )}
@@ -338,5 +404,49 @@ export default function AdminPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+function StatCard({
+  label,
+  value,
+  color,
+}: {
+  label: string;
+  value: number;
+  color: string;
+}) {
+  return (
+    <div
+      style={{
+        background: "#0A0A14",
+        border: "1px solid #1E1E32",
+        borderRadius: 12,
+        padding: "20px 24px",
+      }}
+    >
+      <p
+        style={{
+          fontSize: 11,
+          color: "#6B6B8A",
+          fontFamily: "var(--font-ibm-plex-mono)",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+          marginBottom: 8,
+        }}
+      >
+        {label}
+      </p>
+      <p
+        style={{
+          fontSize: 28,
+          fontWeight: 800,
+          fontFamily: "var(--font-space-grotesk)",
+          color,
+        }}
+      >
+        {value}
+      </p>
+    </div>
   );
 }

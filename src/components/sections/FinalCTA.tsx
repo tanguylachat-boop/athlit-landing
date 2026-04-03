@@ -1,40 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Check } from "lucide-react";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 export default function FinalCTA() {
+  return (
+    <Suspense>
+      <FinalCTAInner />
+    </Suspense>
+  );
+}
+
+function FinalCTAInner() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.1 });
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "duplicate" | "error"
   >("idle");
 
+  // Capture referral code from URL (?ref=athlit_xxx)
+  const [referredBy, setReferredBy] = useState<string | null>(null);
+  useEffect(() => {
+    const refCode = searchParams.get("ref");
+    if (refCode) setReferredBy(refCode);
+  }, [searchParams]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || status === "loading" || status === "success") return;
     setStatus("loading");
     try {
-      const res = await fetch(
-        "https://axdglhlhgovacefwbdfu.supabase.co/rest/v1/waitlist",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-            Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!}`,
-            Prefer: "return=minimal",
-          },
-          body: JSON.stringify({ email, source: "landing_page" }),
-        }
-      );
-      if (res.status === 201) {
+      const res = await fetch("/api/waitlist/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          referredBy,
+          source: referredBy ? "referral" : "landing_page",
+          language: "fr",
+        }),
+      });
+
+      const data = await res.json();
+
+      if (res.status === 201 || data.already_registered) {
         setStatus("success");
+        // Redirect to confirmation page after brief animation
+        setTimeout(() => {
+          router.push(`/waitlist/${data.referral_code}`);
+        }, 800);
       } else if (res.status === 409) {
         setStatus("duplicate");
       } else {
@@ -67,7 +89,7 @@ export default function FinalCTA() {
             <span className="text-[#CDFF00]">s&apos;entraîner tout seul.</span>
           </h2>
           <p className="text-[#8E8EA0] text-base md:text-lg mb-10 font-body">
-            Laisse ton email. Sois parmi les 100 premiers. Places limitées.
+            Laisse ton email. Invite des amis. Skip la file.
           </p>
 
           <motion.form
@@ -101,6 +123,16 @@ export default function FinalCTA() {
             </LiquidButton>
           </motion.form>
 
+          {referredBy && status === "idle" && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="mt-3 text-sm font-body text-[#00FFB2]"
+            >
+              Tu as ete invite ! Inscris-toi pour rejoindre la file.
+            </motion.p>
+          )}
+
           <AnimatePresence mode="wait">
             {status === "success" && (
               <motion.p
@@ -112,7 +144,7 @@ export default function FinalCTA() {
                 style={{ color: "#CDFF00" }}
               >
                 <Check size={14} />
-                Tu es sur la liste. On te contacte très vite.
+                Tu es sur la liste ! Redirection...
               </motion.p>
             )}
             {status === "duplicate" && (

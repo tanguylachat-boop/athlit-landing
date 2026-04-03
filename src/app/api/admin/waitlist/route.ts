@@ -1,5 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { getServiceClient } from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
   const { password } = await req.json();
@@ -8,20 +8,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabase = getServiceClient();
 
-  if (!supabaseUrl || !serviceRoleKey) {
-    return NextResponse.json(
-      { error: "Supabase not configured" },
-      { status: 500 }
-    );
-  }
-
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
-
-  const { data, error } = await supabase
-    .from("waitlist")
+  // Get all users
+  const { data: entries, error } = await supabase
+    .from("waitlist_users")
     .select("*")
     .order("created_at", { ascending: false });
 
@@ -29,5 +20,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ entries: data });
+  // Get stats
+  const { data: stats } = await supabase.rpc("get_waitlist_stats");
+
+  return NextResponse.json({ entries: entries ?? [], stats });
 }
